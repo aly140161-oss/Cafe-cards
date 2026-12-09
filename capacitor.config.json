@@ -1,0 +1,7 @@
+{
+  "appId": "com.smarttechnology.cafecards",
+  "appName": "كروت الكافيه",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "cleartext": true },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
