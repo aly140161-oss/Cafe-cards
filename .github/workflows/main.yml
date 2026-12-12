@@ -36,7 +36,7 @@ jobs:
         run: |
           D=android/app/src/main/java/com/smarttechnology/cafecards
           mkdir -p $D
-          cp native/NativePrintPlugin.java native/MainActivity.java $D/
+          cp native/NativePrintPlugin.java native/NetInfoPlugin.java native/SaveFilePlugin.java native/MainActivity.java $D/
 
       - name: Set app icon
         run: |
@@ -48,6 +48,7 @@ jobs:
         run: |
           M=android/app/src/main/AndroidManifest.xml
           grep -q usesCleartextTraffic $M || sed -i 's/<application/<application android:usesCleartextTraffic="true"/' $M
+          grep -q ACCESS_NETWORK_STATE $M || sed -i 's#<application#<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <application#' $M
 
       - name: Sync web assets
         run: npx cap sync android
