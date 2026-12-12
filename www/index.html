@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1d4a">
+<title>كروت الكافيه</title>
+<script src="qr.js"></script>
+<style>
+:root{
+  --ink:#0b2150; --ink2:#16408a; --paper:#eaf0fa; --white:#fff; --line:#d9e3f3;
+  --acc:#f6b72a; --acc-ink:#3a2600; --ok:#12874a; --bad:#d0342c; --mute:#5f7090;
+  --navy:#0a1d4a; --navy2:#10306e; --orange:#f08a1c;
+  --sh:0 8px 22px rgba(18,48,110,.10),0 1px 3px rgba(18,48,110,.06);
+  --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#e4ecfa 0%,#f3f6fc 45%,#eef3fb 100%);background-attachment:fixed;color:#12244d;font-family:"Cairo","Tajawal","Noto Sans Arabic","Droid Arabic Kufi",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+body{padding-bottom:calc(92px + var(--bot))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+/* ===== الهيدر ===== */
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(16px + var(--top)) 18px 58px;
+  background:radial-gradient(85% 75% at 28% 112%,rgba(24,160,182,.80) 0%,rgba(24,160,182,0) 62%),radial-gradient(55% 45% at 92% 0%,rgba(52,104,220,.40),transparent 70%),linear-gradient(165deg,#071840 0%,#0b2860 55%,#0a2f66 100%)}
+.hero::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-70px;height:130px;border-radius:50%;border-top:3px solid rgba(90,225,235,.38);pointer-events:none}
+.hero-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.burger{width:42px;height:42px;border:0;background:none;display:grid;place-items:center;flex:none}
+.burger svg{width:30px;height:30px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
+.brand{flex:1;min-width:0}
+.brand h1{margin:0;font-size:30px;line-height:1.2;font-weight:800;color:#fff}
+.brand h1 em{font-style:normal;color:var(--acc)}
+.brand p{margin:2px 0 0;font-size:14px;color:#e3edff}
+.brand p.by{margin-top:6px;font-size:12px;font-weight:700;color:var(--acc)}
+.vsep{width:1px;align-self:stretch;background:rgba(255,255,255,.28);margin:8px 0}
+.logo{width:70px;height:70px;border-radius:20px;background:#fff;padding:4px;object-fit:contain;box-shadow:0 6px 16px rgba(0,0,0,.28);flex:none}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;position:relative;z-index:1}
+.hello{font-size:27px;font-weight:800;position:relative;padding-bottom:7px;line-height:1.2}
+.hello::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(270deg,var(--acc),var(--orange) 55%,transparent)}
+.rt{display:flex;align-items:center;gap:6px}
+.link{display:flex;align-items:center;gap:8px;background:rgba(6,20,58,.6);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;color:#4be28a}
+.link i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.link.wait{color:#ffd166}.link.off{color:#ff8f86}
+.rt svg{width:46px;height:40px}
+.top{position:sticky;top:0;z-index:5;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--top)) 14px 16px;border-radius:0 0 26px 26px;box-shadow:0 8px 22px rgba(10,29,74,.28);
+  background:radial-gradient(80% 120% at 20% 130%,rgba(24,160,182,.65),rgba(24,160,182,0) 60%),linear-gradient(165deg,#071840 0%,#0b2860 60%,#0a2f66 100%)}
+.top .tt{flex:1;min-width:0}
+.top h1{margin:0;font-size:21px;font-weight:800;color:#fff}
+.top small{display:block;color:#b9d0f5;margin-top:1px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .logo{width:44px;height:44px;border-radius:13px;padding:3px}
+.back svg{stroke-width:2.8}
+main{padding:16px 14px 24px;max-width:640px;margin:0 auto}
+main.home{margin-top:-40px;position:relative;z-index:2;padding-top:0}
+/* ===== التبويبات السفلية ===== */
+nav{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 26px rgba(18,48,110,.14);display:flex;gap:4px;padding:8px 10px calc(8px + var(--bot));z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:13px;font-weight:700;color:#4a5b7e;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:20px;position:relative}
+nav button svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--navy);color:#fff;padding-bottom:12px}
+nav button.on::after{content:"";position:absolute;bottom:4px;width:44px;height:3px;border-radius:2px;background:var(--acc)}
+/* ===== أزرار وحقول ===== */
+.btn{border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,#143a82,var(--navy));color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(10,29,74,.22)}
+.btn.acc{background:linear-gradient(180deg,#ffcc4d,var(--acc));color:var(--acc-ink);box-shadow:0 4px 12px rgba(246,183,42,.38)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #c5d3ec;box-shadow:none}
+.btn.bad{background:linear-gradient(180deg,#e5554d,var(--bad));box-shadow:0 4px 12px rgba(208,52,44,.28)}
+.btn.sm{padding:8px 13px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:#3b78e0;box-shadow:0 0 0 3px rgba(59,120,224,.15)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 5px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.7}
+.low{background:#fff6e4;border:1px solid #f3cd86;border-radius:18px;padding:10px 14px;margin:12px 0;box-shadow:var(--sh)}
+.low .kv{border-bottom:0;padding:5px 0;align-items:center}
+.tap{cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-size:14px;font-weight:700;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat{display:flex;gap:18px;color:var(--mute);font-size:14px;padding:6px 0}
+.stat b{color:var(--ink);font-size:18px}
+/* ===== قسيمة الكرت ===== */
+.tk{display:flex;align-items:stretch;background:#fff;border-radius:18px;margin:10px 0;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.tk .main{flex:1;padding:12px 16px;min-width:0}
+.tk .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:21px;font-weight:700;letter-spacing:1px;direction:ltr;text-align:right;color:var(--ink)}
+.tk .meta{font-size:13px;color:var(--mute);margin-top:3px}
+.tk .stub{border-inline-start:2px dashed #cfdbf0;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:96px}
+.tk.sold{background:#f4f6fb}
+.tk.sold .code{color:#8d9ab5;text-decoration:line-through;text-decoration-thickness:1.5px}
+.tk.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.tk.live{background:#fff6d6;box-shadow:var(--sh),inset -6px 0 0 #f0b73e}
+.tk.live .code{color:#7a4a00}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e3ebf8;color:var(--ink);white-space:nowrap}
+.badge.ok{background:#cdf3df;color:#0f8a4b}
+.badge.warn{background:#fbecc4;color:#6b4a00}
+.badge.off{background:#ececf2;color:#666}
+.badge.bad{background:#fadcd9;color:var(--bad)}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:6px 16px 16px;margin-bottom:14px}
+.panel h3{margin:12px 0 4px;font-size:17px;font-weight:800;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;max-width:640px;margin:0 auto;bottom:calc(84px + var(--bot));background:var(--navy);color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:7;flex-wrap:wrap;border-radius:18px 18px 0 0}
+.bar .btn{background:var(--navy2);box-shadow:none}
+.bar .btn.acc{background:var(--acc);color:var(--acc-ink)}
+.empty{text-align:center;color:var(--mute);padding:36px 12px;line-height:1.9}
+.toast{position:fixed;inset-inline:16px;bottom:calc(100px + var(--bot));background:#0e1e44;color:#fff;padding:13px 16px;border-radius:16px;z-index:30;font-size:15px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.toast.err{background:var(--bad)}
+.ov{position:fixed;inset:0;background:rgba(6,18,48,.58);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#f3f6fc;width:100%;max-width:640px;margin:0 auto;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(18px + var(--bot))}
+.sheet h2{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #cfdbf0;font-size:15px}
+.kv span:first-child{color:var(--mute)}
+.kv span:last-child{font-weight:700;text-align:left;direction:ltr;word-break:break-all}
+.prog{height:10px;background:#dbe5f6;border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--acc));width:0;transition:width .15s}
+footer.credit{text-align:center;color:var(--ink);font-weight:700;font-size:13px;padding:14px 0 6px}
+.tot{font-size:34px;font-weight:800;color:var(--ink);margin:6px 0}
+/* ===== الدخول ===== */
+.login-hero{padding-bottom:70px;text-align:center}
+.login-hero .logo{width:112px;height:112px;border-radius:30px;margin:0 auto 12px;display:block;padding:6px}
+.login-hero h1{margin:0;font-size:32px;font-weight:800}.login-hero h1 em{font-style:normal;color:var(--acc)}
+.login-hero p{margin:4px 0 0;color:#e3edff;font-size:14px}
+.login{max-width:440px;margin:-44px auto 0;padding:0 16px 24px;position:relative;z-index:2}
+/* ===== الرئيسية ===== */
+.sales{background:linear-gradient(180deg,#fff,#f3f8ff);border-radius:28px;box-shadow:0 14px 34px rgba(12,38,100,.18);padding:18px 18px 12px}
+.sales-body{display:flex;align-items:center;gap:14px}
+.sales-txt{flex:1;min-width:0}
+.sales-txt .lb{font-size:17px;font-weight:800;color:var(--ink)}
+.amt{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.amt b{font-size:40px;font-weight:800;color:var(--ink);line-height:1.15}
+.amt small{font-size:19px;font-weight:800;color:var(--ink)}
+.trend{display:flex;align-items:center;gap:4px;color:var(--ok);font-weight:800;margin-top:2px}
+.trend svg{width:20px;height:20px}.trend.down{color:var(--bad)}.trend.down svg{transform:rotate(180deg)}
+.trend small{color:var(--mute);font-weight:600;font-size:12px;margin-inline-start:4px}
+.vline{width:1px;align-self:stretch;background:#d4dff2}
+.sales-chart{width:40%;max-width:160px;flex:none}
+.sales-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.seg{display:flex;gap:6px;justify-content:center;margin-top:12px;padding-top:10px;border-top:1px solid #e0e8f6}
+.seg .chip{padding:4px 14px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+.tile{background:#fff;border:0;border-radius:20px;box-shadow:var(--sh);padding:12px 10px;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:right}
+.tile .t1{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.tile .t2{font-size:27px;font-weight:800;color:var(--ink);line-height:1.2}
+.tile svg{width:38px;height:38px;flex:none}
+.sec{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:12px 16px;font-weight:800;font-size:17px;margin:20px 0 12px;box-shadow:var(--sh)}
+.sec svg{width:24px;height:24px;flex:none}
+.sec .more{margin-inline-start:auto;background:none;border:0;color:var(--acc);font-weight:800;font-size:14px;padding:0}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.qbtn{position:relative;background:#fff;border:0;border-radius:20px;box-shadow:var(--sh);padding:14px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ink);line-height:1.3;text-align:center;min-height:98px}
+.qbtn svg{width:42px;height:42px}
+.qbtn .cnt{position:absolute;top:7px;inset-inline-start:7px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center}
+.sale{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:10px 14px;margin-bottom:8px}
+.sale>svg{width:26px;height:26px;flex:none}
+.sale .nm{flex:1;min-width:0;font-weight:800;color:var(--ink);font-size:16px}
+.sale .nm small{display:block;font-weight:600;color:var(--mute);font-size:12px;text-align:right}
+.sale .pr{font-weight:800;color:var(--ink);font-size:16px;padding-inline-start:12px;border-inline-start:1px solid #d4dff2;white-space:nowrap}
+.sale .badge{padding:5px 15px;font-size:14px}
+/* ===== القائمة ===== */
+.mi{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:16px;padding:11px 14px;margin-top:8px;font-weight:800;font-size:16px;color:var(--ink);box-shadow:var(--sh);text-align:right}
+.mi svg{width:30px;height:30px;flex:none}
+.mi.on{outline:2px solid var(--acc)}
+.sold-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:38px;font-weight:800;letter-spacing:3px;direction:ltr;text-align:center;color:var(--ink);margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:360px){.brand h1{font-size:25px}.amt b{font-size:33px}.qbtn{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<script>
+"use strict";
+/* ============ تم البرمجة بواسطة المهندس أحمد غنام ============ */
+const CREDIT = "تم البرمجة بواسطة المهندس أحمد غنام";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let cfg = Object.assign({ ip: "192.168.1.5", ip2: "", act: "", user: "cardsapp", pass: "", cafe: "الكافيه", ssid: "", phone: "", note: "", out: false, cur: "جنيه", autoclean: false, lowstock: 10, qrbase: "", qrmode: 1 }, jget("cfg", {}));
+let local = jget("cards", {});           // بيانات الكروت المحفوظة داخل التطبيق (مباع/غير مباع...)
+let R = { users: [], ups: [], profiles: [], lims: [], plims: [], active: [] };
+let tab = "home", ready = false, online = false, linkOk = false;
+let ui = { q: "", filter: "all", selMode: false, sel: new Set(), busy: false };
+const saveCfg = () => jset("cfg", cfg);
+const saveLocal = () => jset("cards", local);
+let prices = jget("prices", {});   // سعر كل باقة
+let sales = jget("sales", {});     // سجل المبيعات (يبقى حتى بعد حذف الكروت)
+const savePrices = () => jset("prices", prices);
+const saveSales = () => jset("sales", sales);
+
+/* ---------------- الاتصال بالراوتر (REST) ---------------- */
+function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+const connErr = () => new Error("تعذر الاتصال بالراوتر. جرّب العنوان التاني (من داخل شبكة الميكروتك) وتأكد أن الراوتر بيسمح للعنوان ده.");
+const addrs = () => [...new Set([cfg.ip, cfg.ip2].map(x => (x || "").trim()).filter(Boolean))];
+let verified = false;
+const resetAddr = () => { verified = false; };
+window.addEventListener("online", resetAddr);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) resetAddr(); });
+/* إرسال طلب لعنوان معين. أي فشل اتصال (أو صفحة HTML بدل JSON) يتعتبر "مفيش وصول" عشان نجرّب العنوان التاني */
+async function send(ip, method, path, body, ct, rt) {
+  const url = `http://${ip}/rest${path}`;
+  const headers = { Authorization: "Basic " + b64(cfg.user + ":" + cfg.pass), "Content-Type": "application/json" };
+  const CH = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp;
+  let status, data;
+  try {
+    if (CH) {
+      const r = await CH.request({ url, method, headers, data: body, connectTimeout: ct, readTimeout: rt });
+      status = r.status; data = r.data;
+    } else {
+      const r = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      status = r.status; data = await r.json().catch(() => null);
+    }
+  } catch (e) { const x = connErr(); x.net = true; throw x; }
+  if (typeof data === "string" && /<html/i.test(data)) { const x = connErr(); x.net = true; throw x; }
+  return { status, data };
+}
+/* اختيار العنوان اللي بيرد: بنجرّب العنوانين في نفس الوقت والأسرع هو اللي يتثبّت */
+async function pickAddr() {
+  const all = addrs();
+  if (!all.length) throw new Error("اكتب عنوان الراوتر.");
+  if (all.length === 1) { cfg.act = all[0]; verified = true; return; }
+  try {
+    const ip = await Promise.any(all.map(a => send(a, "GET", "/system/identity", null, 3500, 5000).then(() => a)));
+    if (cfg.act !== ip) { cfg.act = ip; saveCfg(); const h = document.querySelector("header small"); if (h) h.textContent = ip; }
+    verified = true;
+  } catch (e) { verified = false; const x = connErr(); x.net = true; throw x; }
+}
+async function api(method, path, body) {
+  const all = addrs();
+  if (!verified || !all.includes(cfg.act)) await pickAddr();
+  const ct = all.length > 1 ? 4000 : 8000;
+  let r;
+  try { r = await send(cfg.act, method, path, body, ct, 20000); }
+  catch (e) {
+    if (!e.net) throw e;
+    if (all.length < 2) throw e;
+    verified = false; await pickAddr();                 // الشبكة اتغيّرت: دوّر على العنوان الشغال
+    if (method !== "GET") throw new Error("الاتصال اتحوّل للعنوان " + cfg.act + ". اعمل العملية تاني.");
+    r = await send(cfg.act, method, path, body, ct, 20000);
+  }
+  const { status, data } = r;
+  if (status === 401) throw new Error("اسم المستخدم أو كلمة المرور غير صحيحة.");
+  if (status >= 400) {
+    const d = data && (data.detail || data.message);
+    throw new Error(d ? String(d) : "خطأ من الراوتر (" + status + ")");
+  }
+  return data;
+}
+const list = async p => { const d = await api("GET", p); return Array.isArray(d) ? d : []; };
+async function load() {
+  const [users, ups, profiles, lims, plims] = await Promise.all([
+    list("/user-manager/user"), list("/user-manager/user-profile"), list("/user-manager/profile"),
+    list("/user-manager/limitation"), list("/user-manager/profile-limitation")
+  ]);
+  let active = [];
+  try { active = await list("/ip/hotspot/active"); } catch (e) {}
+  R = { users, ups, profiles, lims, plims, active };
+  let ch = false;
+  ups.forEach(x => { if (/^(running|used|ended|expired)/.test(String(x.state)) && local[x.user] && !local[x.user].started) { local[x.user].started = Date.now(); ch = true; } });
+  active.forEach(a => { const l = local[a.user]; if (l && !l.started) { l.started = Date.now(); ch = true; } });
+  /* أي كرت اتسجّل بيه دخول يتحسب مباع تلقائياً (إلا لو إنت لغيت بيعه يدوياً) */
+  ups.forEach(x => {
+    if (!/^(running|used|ended|expired)/.test(String(x.state)) || local[x.user]) return;
+    const u = users.find(z => z.name === x.user); if (!u) return;
+    local[x.user] = { pass: u.password || "", profile: x.profile, started: Date.now() }; ch = true;
+  });
+  let sch = false;
+  Object.keys(local).forEach(n => { const l = local[n]; if (l.started && !l.sold && !l.noAuto) { setSold(n, true); ch = true; sch = true; } });
+  if (sch) saveSales();
+  if (ch) saveLocal();
+  await syncRouterSales();
+  ready = true; online = true; linkOk = true;
+}
+/* تاريخ الراوتر: "2026-12-11 14:30:05" أو "dec/11/2026 14:30:05" */
+function parseRosTime(t) {
+  const M = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  let m = String(t || "").trim().match(/^(\d{4})-(\d\d)-(\d\d)\s+(\d+):(\d+):(\d+)$/), d;
+  if (m) d = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  else if ((m = String(t || "").trim().match(/^([a-z]{3})\/(\d\d)\/(\d{4})\s+(\d+):(\d+):(\d+)$/i)) && M[m[1].toLowerCase()] !== undefined) d = new Date(+m[3], M[m[1].toLowerCase()], +m[2], +m[4], +m[5], +m[6]);
+  const v = d ? d.getTime() : NaN;
+  return isFinite(v) && v <= Date.now() + 864e5 ? Math.min(v, Date.now()) : Date.now();
+}
+/* الراوتر بيكتب سجل بيع (/system script باسم sold-الكود، والتفاصيل في الـ comment) قبل ما يحذف أي كرت منتهي.
+   هنا بنقراها ونضيفها لتقرير المبيعات (لو مش متسجلة)، وبعدين نمسحها من الراوتر. */
+async function syncRouterSales() {
+  let recs = [];
+  try { recs = (await list("/system/script")).filter(x => /^sold-/.test(x.name || "") && /^CC\|/.test(x.comment || "")); } catch (e) { return 0; }
+  if (!recs.length) return 0;
+  let n = 0;
+  recs.forEach(x => {
+    const [, code, prof, when] = String(x.comment).split("|");
+    if (!code || sales[code]) return;
+    const l = local[code]; if (l && l.noAuto) return;            // لو إنت لغيت بيعه يدوياً منرجّعوش
+    const profile = (l && l.profile) || prof || "-", at = parseRosTime(when);
+    if (l) { l.sold = true; l.soldAt = at; l.started = l.started || at; delete l.noAuto; }
+    sales[code] = { profile, price: prices[profile] || 0, at }; n++;
+  });
+  saveLocal(); saveSales();
+  for (const x of recs) { try { await api("DELETE", "/system/script/" + x[".id"]); } catch (e) {} }
+  if (n) toast("تم تسجيل " + n + " عملية بيع حصلت والتطبيق مقفول");
+  return n;
+}
+
+/* ---------------- أدوات واجهة ---------------- */
+let toastT;
+function toast(msg, err) {
+  document.querySelectorAll(".toast").forEach(n => n.remove());
+  const d = document.createElement("div"); d.className = "toast" + (err ? " err" : ""); d.textContent = msg;
+  document.body.appendChild(d); clearTimeout(toastT); toastT = setTimeout(() => d.remove(), err ? 5000 : 2600);
+}
+function sheet(html) { $("#ov").innerHTML = `<div class="ov" data-act="ovclose"><div class="sheet">${html}</div></div>`; }
+function closeSheet() { $("#ov").innerHTML = ""; }
+function ask(msg, okText = "تأكيد") {
+  return new Promise(res => {
+    sheet(`<h2>${esc(msg)}</h2><div class="row" style="margin-top:14px"><button class="btn bad grow" id="yes">${okText}</button><button class="btn ghost grow" id="no">إلغاء</button></div>`);
+    $("#yes").onclick = () => { closeSheet(); res(true); };
+    $("#no").onclick = () => { closeSheet(); res(false); };
+  });
+}
+function fmtBytes(n) {
+  n = Number(n); if (!isFinite(n)) return "-";
+  const u = ["B", "KB", "MB", "GB"]; let i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; }
+  return n.toFixed(i ? 1 : 0) + " " + u[i];
+}
+const fmtMoney = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + cfg.cur;
+const ICON = {
+  home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/></svg>',
+  burger: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  back: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  cards: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  gen: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  pkgs: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
+  live: '<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/></svg>',
+  rep: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  set: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 00-2-1.2L14.3 3h-4l-.4 2.6a7 7 0 00-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 002 1.2l.4 2.6h4l.4-2.6a7 7 0 002-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>'
+};
+
+/* ---------------- بيانات الكروت ---------------- */
+function stateLabel(st) {
+  return ({ running: ["قيد الاستخدام", "ok"], "running-active": ["قيد الاستخدام", "ok"], waiting: ["جديد", ""], used: ["منتهي", "off"], ended: ["منتهي", "off"], expired: ["منتهي", "off"] })[st] || [st || "جديد", ""];
+}
+function cardsModel() {
+  const upBy = {}; R.ups.forEach(x => { (upBy[x.user] = upBy[x.user] || []).push(x); });
+  const arr = R.users.map(u => {
+    const l = local[u.name] || {};
+    const ups = upBy[u.name] || [];
+    const up = ups.find(x => String(x.state).startsWith("running")) || ups[0] || {};
+    return {
+      name: u.name, id: u[".id"], pass: l.pass ?? u.password ?? "",
+      profile: up.profile || l.profile || "-", state: up.state, end: up["end-time"],
+      sold: !!l.sold, soldAt: l.soldAt, created: l.created, printed: !!l.printed, started: !!l.started, now: R.active.some(a => a.user === u.name), raw: u
+    };
+  });
+  const have = new Set(R.users.map(u => u.name));
+  Object.keys(local).forEach(n => {
+    if (have.has(n)) return; const l = local[n];
+    arr.push({ name: n, id: null, pass: l.pass || "", profile: l.profile || "-", state: "", end: "", sold: !!l.sold, soldAt: l.soldAt, created: l.created, printed: !!l.printed, started: !!l.started, missing: online, raw: {} });
+  });
+  return arr.sort((a, b) => (b.created || 0) - (a.created || 0));
+}
+function isUsedCard(c) { return !!c.started || /^(running|used|ended|expired)/.test(String(c.state || "")); }
+function parseDur(v) {
+  v = String(v || "").trim(); if (!v) return 0;
+  let m = v.match(/^(?:(\d+)d\s*)?(\d+):(\d+):(\d+)$/); if (m) return (+m[1] || 0) * 86400 + m[2] * 3600 + m[3] * 60 + +m[4];
+  let t = 0, any = false; v.replace(/(\d+)\s*([wdhms])/g, (_, n, u) => { any = true; t += n * ({ w: 604800, d: 86400, h: 3600, m: 60, s: 1 })[u]; });
+  return any ? t : (+v || 0);
+}
+function pkgLimits(name) {
+  let up = 0, tr = 0;
+  R.plims.filter(p => p.profile === name).forEach(p => {
+    const l = R.lims.find(x => x.name === p.limitation); if (!l) return;
+    const u = parseDur(l["uptime-limit"]); if (u > 0 && (!up || u < up)) up = u;
+    const t = Number(l["transfer-limit"]) || 0; if (t > 0 && (!tr || t < tr)) tr = t;
+  });
+  return { up, tr };
+}
+function isExhausted(c) {
+  const u = c.raw || {}; if (!c.profile || c.profile === "-") return false;
+  const L = pkgLimits(c.profile);
+  if (L.up && parseDur(u["uptime-used"]) >= L.up) return true;
+  if (L.tr && (Number(u["download-used"]) || 0) + (Number(u["upload-used"]) || 0) >= L.tr) return true;
+  return false;
+}
+function isEnded(c) {
+  if (["used", "ended", "expired"].includes(c.state)) return true;
+  if (isExhausted(c)) return true;
+  const t = c.end ? Date.parse(String(c.end).replace(" ", "T")) : NaN;
+  return isFinite(t) && t < Date.now();
+}
+function lowStock() {
+  const th = +cfg.lowstock || 0; if (th <= 0) return [];
+  const cards = cardsModel().filter(c => !c.missing);
+  const known = new Set(cards.map(c => c.profile).filter(p => p && p !== "-"));
+  Object.values(sales).forEach(x => { if (x.profile && x.profile !== "-") known.add(x.profile); });
+  return [...known].filter(p => R.profiles.some(x => x.name === p))
+    .map(p => ({ p, n: cards.filter(c => c.profile === p && !c.sold && !isEnded(c)).length })).filter(x => x.n < th);
+}
+function lowBanner() {
+  const l = lowStock(); if (!l.length) return "";
+  return `<div class="low"><b>تنبيه: كروت قاربت تخلص</b>${l.map(x => `<div class="kv"><span>${esc(x.p)} — باقي ${x.n} كرت غير مباع</span><button class="btn sm acc" data-act="lowgen" data-p="${esc(x.p)}">توليد</button></div>`).join("")}</div>`;
+}
+function filtered() {
+  const q = ui.q.trim().toLowerCase();
+  return cardsModel().filter(c => {
+    if (q && !(c.name.toLowerCase().includes(q) || c.profile.toLowerCase().includes(q))) return false;
+    if (ui.filter === "unsold") return !c.sold;
+    if (ui.filter === "sold") return c.sold;
+    if (ui.filter === "unprinted") return !c.printed;
+    if (ui.filter === "running") return String(c.state).startsWith("running");
+    if (ui.filter === "ended") return isEnded(c);
+    return true;
+  });
+}
+function pkgSummary(name) {
+  const ids = R.plims.filter(p => p.profile === name).map(p => p.limitation);
+  const out = [];
+  ids.forEach(n => {
+    const l = R.lims.find(x => x.name === n); if (!l) return;
+    if (l["uptime-limit"] && l["uptime-limit"] !== "0s") out.push("وقت " + l["uptime-limit"]);
+    if (l["rate-limit-rx"] || l["rate-limit-tx"]) out.push("سرعة " + (l["rate-limit-rx"] || "-") + "/" + (l["rate-limit-tx"] || "-"));
+    if (l["transfer-limit"]) out.push("حجم " + fmtBytes(l["transfer-limit"]));
+  });
+  return out.join(" • ");
+}
+
+/* ---------------- الشاشات ---------------- */
+const NAV = [["home", "الرئيسية"], ["cards", "الكروت"], ["rep", "المبيعات"], ["set", "الإعدادات"]];
+const NAV_OF = { gen: "home", pkgs: "home", live: "home" };
+function render() {
+  if (!cfg.pass || cfg.out) return renderLogin();
+  const titles = { cards: "الكروت", gen: "توليد كروت", pkgs: "الباقات", live: "المتصلون الآن", rep: "تقرير المبيعات", set: "الإعدادات" };
+  const navOn = NAV_OF[tab] || tab;
+  const lk = !ready ? ["wait", "جارٍ الاتصال"] : linkOk ? ["", "متصل"] : ["off", "غير متصل"];
+  const head = tab === "home" ? `
+    <header class="hero">
+      <div class="hero-top">
+        <button class="burger" data-act="menu" aria-label="القائمة">${ICON.burger}</button>
+        <div class="brand"><h1>كروت <em>الكافيه</em></h1><p>إدارة احترافية للهوت سبوت</p><p class="by">${CREDIT}</p></div>
+        <span class="vsep"></span><img class="logo" src="logo.png" alt="">
+      </div>
+      <div class="hero-row"><div class="hello">أهلاً بك</div>
+        <div class="rt"><span class="link ${lk[0]}"><i></i>${lk[1]}</span>${CI.router}</div></div>
+    </header>` : `
+    <header class="top">
+      ${NAV_OF[tab] ? `<button class="burger back" data-act="tab" data-t="home" aria-label="رجوع">${ICON.back}</button>` : `<button class="burger" data-act="menu" aria-label="القائمة">${ICON.burger}</button>`}
+      <div class="tt"><h1>${titles[tab]}</h1><small>${esc(cfg.cafe)} • ${esc(cfg.act || cfg.ip)}${ready ? "" : " • جارٍ التحميل..."}</small></div>
+      <img class="logo" src="logo.png" alt="">
+    </header>`;
+  $("#app").innerHTML = `${head}
+    <main id="main" class="${tab === "home" ? "home" : ""}"></main>
+    <nav>${NAV.map(([k, t]) => `<button class="${navOn === k ? "on" : ""}" data-act="tab" data-t="${k}">${ICON[k]}${t}</button>`).join("")}</nav>`;
+  ({ home: viewHome, cards: viewCards, gen: viewGen, pkgs: viewPkgs, rep: viewRep, live: viewLive, set: viewSet })[tab]();
+}
+function renderLogin() {
+  $("#app").innerHTML = `
+    <header class="hero login-hero"><img class="logo" src="logo.png" alt="">
+      <h1>كروت <em>الكافيه</em></h1><p>إدارة احترافية للهوت سبوت</p></header>
+    <div class="login"><div class="panel">
+      <p class="hint">إدارة اليوزر مانجر من الموبايل. تقدر تفتحه من شبكة الراوتر الأساسي أو من أي أكسس بوينت بعد الميكروتك: اكتب العنوانين والتطبيق يختار الشغال تلقائياً. بيانات الدخول بتتحفظ، وفي المرة الجاية اضغط دخول فقط.</p>
+      <label>عنوان الراوتر (من الشبكة الأساسية)</label><input id="ip" value="${esc(cfg.ip)}" dir="ltr">
+      <label>عنوان الراوتر من داخل شبكة الميكروتك / الأكسس (اختياري)</label><input id="ip2" value="${esc(cfg.ip2)}" dir="ltr" placeholder="مثال: 10.10.10.1">
+      <label>اسم المستخدم</label><input id="un" value="${esc(cfg.user)}" dir="ltr" autocapitalize="off">
+      <label>كلمة المرور</label><input id="pw" type="password" dir="ltr" value="${esc(cfg.pass)}">
+      <button class="btn acc" style="width:100%;margin-top:18px" data-act="login">دخول</button>
+      <button class="btn ghost" style="width:100%;margin-top:10px" data-act="discover">اكتشاف الراوتر تلقائياً</button></div>
+    <footer class="credit">${CREDIT}</footer></div>`;
+}
+function viewCards() {
+  const stats = cardsModel();
+  const un = stats.filter(c => !c.sold).length;
+  $("#main").innerHTML = `
+    <div class="stat"><span><b>${stats.length}</b> كرت</span><span><b>${un}</b> غير مباع</span><span><b>${stats.length - un}</b> مباع</span></div>
+    ${lowBanner()}
+    <input id="q" placeholder="بحث بالكود أو الباقة" value="${esc(ui.q)}">
+    <div class="chips">${[["all", "الكل"], ["unsold", "غير مباع"], ["sold", "مباع"], ["unprinted", "غير مطبوع"], ["running", "قيد الاستخدام"], ["ended", "منتهي"]]
+      .map(([k, t]) => `<button class="chip ${ui.filter === k ? "on" : ""}" data-act="filter" data-f="${k}">${t}</button>`).join("")}</div>
+    <div class="row wrap" style="margin:6px 0">
+      <button class="btn sm ghost" data-act="selmode">${ui.selMode ? "إلغاء التحديد" : "تحديد"}</button>
+      <button class="btn sm acc" data-act="printdlg">طباعة / مشاركة</button>
+      <button class="btn sm ghost" data-act="refresh">تحديث</button>
+      <button class="btn sm ghost" data-act="adduser">إضافة مستخدم</button>
+      <button class="btn sm ghost" data-act="cleandlg">تنظيف المنتهية</button>
+    </div>
+    <div id="list"></div><footer class="credit">${CREDIT}</footer>`;
+  $("#q").oninput = e => { ui.q = e.target.value; renderList(); };
+  renderList();
+}
+function renderList() {
+  const l = filtered(); const box = $("#list"); if (!box) return;
+  document.querySelectorAll(".bar").forEach(n => n.remove());
+  if (!ready) { box.innerHTML = `<div class="empty">جارٍ تحميل الكروت...</div>`; return; }
+  if (!l.length) { box.innerHTML = `<div class="empty">لا توجد كروت هنا.<br>اذهب إلى «توليد» لإنشاء كروت جديدة.</div>`; return; }
+  box.innerHTML = l.slice(0, 400).map(c => {
+    const [lab, cls] = stateLabel(c.state);
+    return `<div class="tk ${c.sold ? "sold" : ""} ${isUsedCard(c) ? "live" : ""} ${ui.sel.has(c.name) ? "sel" : ""}" data-act="${ui.selMode ? "pick" : "detail"}" data-n="${esc(c.name)}">
+      <div class="main"><div class="code">${esc(c.name)}</div>
+        <div class="meta">${esc(c.profile)} <span class="badge ${cls}">${lab}</span>${c.now ? ' <span class="badge ok">● متصل الآن</span>' : ""}${c.printed ? ' <span class="badge off">مطبوع</span>' : ""}${c.missing ? ' <span class="badge bad">غير موجود بالراوتر</span>' : ""}</div></div>
+      <div class="stub"><button class="btn sm ${c.sold ? "ghost" : "acc"}" data-act="sold" data-n="${esc(c.name)}">${c.sold ? "مباع ✓" : "تم البيع"}</button></div></div>`;
+  }).join("") + (l.length > 400 ? `<div class="empty">يعرض أول 400 نتيجة، استخدم البحث.</div>` : "");
+  if (ui.selMode) {
+    const b = document.createElement("div"); b.className = "bar";
+    b.innerHTML = `<b>${ui.sel.size}</b><span class="grow">محدد</span>
+      <button class="btn sm" data-act="selunsold">كل غير المباع</button>
+      <button class="btn sm acc" data-act="printdlg">طباعة</button>
+      <button class="btn sm" data-act="marksold">مباع</button>
+      <button class="btn sm" data-act="delsel">حذف</button>`;
+    document.body.appendChild(b);
+  }
+}
+function viewGen() {
+  const opts = R.profiles.map(p => `<option value="${esc(p.name)}">${esc(p.name)}${pkgSummary(p.name) ? " — " + esc(pkgSummary(p.name)) : ""}</option>`).join("");
+  $("#main").innerHTML = R.profiles.length ? `
+    <div class="panel">
+      <label>الباقة</label><select id="g_prof">${opts}</select>
+      <label>عدد الكروت</label><input id="g_n" type="number" min="1" max="200" value="10" inputmode="numeric">
+      <label>طول الكود</label><input id="g_len" type="number" min="3" max="12" value="6" inputmode="numeric">
+      <label>نوع الكود</label><select id="g_set"><option value="d">أرقام فقط (أسهل للزبون)</option><option value="a">حروف وأرقام</option></select>
+      <label>بادئة (اختياري)</label><input id="g_pre" dir="ltr" placeholder="مثال: C" autocapitalize="off">
+      <input type="hidden" id="g_pw" value="same">
+      <button class="btn acc" style="width:100%;margin-top:16px" data-act="gen">إنشاء الكروت</button>
+      <button class="btn" style="width:100%;margin-top:8px" data-act="genprint">إنشاء وطباعة مباشرة</button>
+      <div id="gprog"></div>
+    </div>` : `<div class="empty">لا توجد باقات بعد.<br>أنشئ باقة أولاً من تبويب «الباقات».</div>`;
+}
+function viewPkgs() {
+  const rows = R.profiles.map(p => `<div class="tk"><div class="main"><div class="code" style="direction:rtl;text-align:right;letter-spacing:0;font-family:inherit">${esc(p.name)}</div>
+    <div class="meta">${esc(pkgSummary(p.name) || "بدون حدود")}${p.validity ? " • صلاحية " + esc(p.validity) : ""}${prices[p.name] ? " • السعر " + fmtMoney(prices[p.name]) : " • بدون سعر"}</div></div>
+    <div class="stub"><button class="btn sm acc" data-act="setprice" data-n="${esc(p.name)}">السعر</button><button class="btn sm bad" data-act="delpkg" data-n="${esc(p.name)}">حذف</button></div></div>`).join("");
+  $("#main").innerHTML = `<button class="btn acc" style="width:100%" data-act="addpkg">+ باقة جديدة</button>
+    ${rows || `<div class="empty">لا توجد باقات. أضف أول باقة (مثلاً ساعة واحدة).</div>`}<footer class="credit">${CREDIT}</footer>`;
+}
+async function viewLive() {
+  $("#main").innerHTML = `<div class="empty">جارٍ التحميل...</div>`;
+  try { R.active = await list("/ip/hotspot/active"); } catch (e) { toast(e.message, 1); }
+  $("#main").innerHTML = `<button class="btn sm ghost" data-act="tab" data-t="live">تحديث</button>` + (R.active.length ? R.active.map(a => `
+    <div class="tk"><div class="main"><div class="code">${esc(a.user)}</div>
+      <div class="meta">${esc(a.address)} • ${esc(a.uptime)} • ↓${fmtBytes(a["bytes-out"])} ↑${fmtBytes(a["bytes-in"])}</div></div>
+      <div class="stub"><button class="btn sm bad" data-act="kick" data-id="${esc(a[".id"])}">فصل</button></div></div>`).join("")
+    : `<div class="empty">لا يوجد متصلون حالياً.</div>`);
+}
+function viewSet() {
+  $("#main").innerHTML = `
+    <div style="text-align:center"><img src="logo.png" alt="" style="width:96px;height:96px;border-radius:26px;background:#fff;padding:4px;box-shadow:var(--sh)"></div>
+    <div class="panel"><h3>الكافيه</h3>
+      <label>اسم الكافيه (يظهر على الكروت)</label><input id="s_cafe" value="${esc(cfg.cafe)}">
+      <label>رقم الهاتف (يظهر على الكروت)</label><input id="s_phone" value="${esc(cfg.phone)}" inputmode="tel" dir="ltr">
+      <label>تفاصيل / ملاحظات تظهر على الكروت</label><input id="s_note" value="${esc(cfg.note)}">
+      <label>العملة</label><input id="s_cur" value="${esc(cfg.cur)}">
+      <label>حذف تلقائي للكروت المنتهية والمباعة عند فتح التطبيق</label><select id="s_auto"><option value="0" ${cfg.autoclean ? "" : "selected"}>لا</option><option value="1" ${cfg.autoclean ? "selected" : ""}>نعم</option></select>
+      <label>تنبيه لما الكروت غير المباعة في أي باقة تقل عن (0 = إيقاف)</label><input id="s_low" type="number" min="0" value="${cfg.lowstock}" inputmode="numeric">
+      <label>اسم شبكة الواي فاي (يظهر على الكروت)</label><input id="s_ssid" value="${esc(cfg.ssid)}" dir="ltr">
+      <label>رابط صفحة دخول الهوتسبوت (للـ QR على الكرت)</label><input id="s_qr" value="${esc(cfg.qrbase)}" dir="ltr" placeholder="مثال: http://10.5.50.1/login">
+      <p class="hint">بيتكتب لوحده من زر «تجهيز الدخول بالـ QR» في قسم الراوتر.</p>
+      <button class="btn" style="margin-top:12px" data-act="savecfg">حفظ</button></div>
+    <div class="panel"><h3>الراوتر</h3>
+      <label>العنوان (الشبكة الأساسية)</label><input id="s_ip" value="${esc(cfg.ip)}" dir="ltr">
+      <label>العنوان من داخل شبكة الميكروتك / الأكسس (اختياري)</label><input id="s_ip2" value="${esc(cfg.ip2)}" dir="ltr" placeholder="مثال: 10.10.10.1">
+      <p class="hint">العنوان المتصل حالياً: ${esc(cfg.act || cfg.ip)}</p>
+      <label>المستخدم</label><input id="s_un" value="${esc(cfg.user)}" dir="ltr">
+      <label>كلمة المرور</label><input id="s_pw" type="password" value="${esc(cfg.pass)}" dir="ltr">
+      <div class="row wrap" style="margin-top:12px"><button class="btn" data-act="savecfg">حفظ واختبار</button>
+      <button class="btn ghost" data-act="discover">اكتشاف الراوتر</button>
+      <button class="btn ghost" data-act="useprof">تفعيل Use Profiles</button>
+      <button class="btn ghost" data-act="fixcap">تفعيل الفصل والحذف التلقائي للكروت المنتهية</button>
+      <button class="btn ghost" data-act="qrsetup">تجهيز الدخول بالـ QR</button></div></div>
+    <div class="panel"><h3>نسخة احتياطية</h3>
+      <p class="hint">حالة «مباع» محفوظة داخل التطبيق فقط. احفظ نسخة قبل مسح بيانات التطبيق.</p>
+      <div class="row wrap"><button class="btn ghost" data-act="backup">تصدير</button><button class="btn ghost" data-act="restore">استيراد</button></div></div>
+    <button class="btn bad" style="width:100%" data-act="logout">تسجيل الخروج</button>
+    <footer class="credit">${CREDIT}</footer>`;
+}
+
+/* ---------------- الأفعال ---------------- */
+const A = {};
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  if (t.dataset.act === "ovclose" && e.target !== t) return;
+  const f = A[t.dataset.act]; if (f) { e.stopPropagation(); f(t.dataset, t, e); }
+});
+async function guard(fn) { try { await fn(); } catch (e) { toast(e.message || String(e), 1); } }
+A.ovclose = closeSheet;
+const gearSvg = c => '<svg viewBox="0 0 48 48"><path d="M24 4v8M24 36v8M4 24h8M36 24h8M9.9 9.9l5.7 5.7M32.4 32.4l5.7 5.7M9.9 38.1l5.7-5.7M32.4 15.6l5.7-5.7" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="24" r="12" fill="' + c + '"/><circle cx="24" cy="24" r="5.5" fill="#fff"/></svg>';
+const cartSvg = (a, b) => '<svg viewBox="0 0 48 48"><path d="M14 15h29l-4 17H18z" fill="' + a + '"/><path d="M3 7h6.5l2.8 23h26" fill="none" stroke="' + b + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="39" r="3.8" fill="' + b + '"/><circle cx="35" cy="39" r="3.8" fill="' + b + '"/></svg>';
+const CI = {
+  gen: '<svg viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="30" rx="7" fill="#1f7ae8"/><rect x="3" y="9" width="42" height="11" rx="7" fill="#3b95ff"/><rect x="3" y="15" width="42" height="5" fill="#3b95ff"/><path d="M9 28h10M9 33h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M26 29a9 9 0 0113 0M29 33a5 5 0 017 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32.5" cy="36.5" r="2" fill="#fff"/></svg>',
+  sell: cartSvg("#ff8a24", "#f26a0f"),
+  cartg: cartSvg("#3ddc6e", "#1ea64a"),
+  print: '<svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="13" rx="2.5" fill="#2dc57a"/><rect x="5" y="16" width="38" height="18" rx="6" fill="#16a05a"/><rect x="13" y="27" width="22" height="15" rx="2.5" fill="#fff" stroke="#16a05a" stroke-width="3"/><circle cx="37" cy="22" r="2" fill="#fff"/></svg>',
+  pkgs: gearSvg("#6a4cf0"),
+  setC: gearSvg("#5b6b8c"),
+  live: '<svg viewBox="0 0 48 48"><path d="M6 18a26 26 0 0136 0M13 26a16 16 0 0122 0M19.5 33a7 7 0 019 0" stroke="#0ea5a4" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="24" cy="40" r="3.2" fill="#0ea5a4"/></svg>',
+  clean: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2 26a3 3 0 01-3 3H17a3 3 0 01-3-3z" fill="#e5484d"/><rect x="8" y="9" width="32" height="6" rx="3" fill="#ff6b6f"/><rect x="18" y="4" width="12" height="6" rx="2.5" fill="#ff6b6f"/><path d="M20 21v16M28 21v16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  adduser: '<svg viewBox="0 0 48 48"><circle cx="20" cy="15" r="8" fill="#0ea5e9"/><path d="M5 42a15 13 0 0130 0z" fill="#0ea5e9"/><circle cx="37" cy="32" r="9" fill="#22c55e"/><path d="M37 27.5v9M32.5 32h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  refresh: '<svg viewBox="0 0 48 48"><path d="M40 24a16 16 0 11-5-11.6" fill="none" stroke="#1f7ae8" stroke-width="5" stroke-linecap="round"/><path d="M41 5v11H30" fill="none" stroke="#1f7ae8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  layers: '<svg viewBox="0 0 48 48"><path d="M24 5l19 10-19 10L5 15z" fill="#3b95ff"/><path d="M5 24l19 10 19-10" fill="none" stroke="#1f6fe0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 33l19 10 19-10" fill="none" stroke="#1f6fe0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ticket: '<svg viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="13" width="40" height="22" rx="4" fill="#ff8a24"/><circle cx="4" cy="24" r="4.5" fill="#fff"/><circle cx="44" cy="24" r="4.5" fill="#fff"/><rect x="12" y="18.5" width="24" height="11" rx="2" fill="none" stroke="#ffd2a0" stroke-width="2.5"/></g></svg>',
+  bolt: '<svg viewBox="0 0 48 48"><path d="M28 3L9 27h12l-4 18 22-27H27z" fill="#f6b72a"/></svg>',
+  clock: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#f6b72a" stroke-width="4.5"/><path d="M24 13v12l8 5" fill="none" stroke="#f6b72a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff" stroke="#2f6fed" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#2f6fed" stroke-width="2" stroke-linecap="round"/><g fill="#2f6fed"><circle cx="8" cy="14" r="1.2"/><circle cx="12" cy="14" r="1.2"/><circle cx="16" cy="14" r="1.2"/><circle cx="8" cy="18" r="1.2"/><circle cx="12" cy="18" r="1.2"/><circle cx="16" cy="18" r="1.2"/></g></svg>',
+  router: '<svg viewBox="0 0 56 48"><rect x="10" y="12" width="3.5" height="14" rx="1.7" fill="#fff"/><rect x="42.5" y="12" width="3.5" height="14" rx="1.7" fill="#fff"/><rect x="3" y="26" width="50" height="17" rx="6" fill="#fff"/><circle cx="14" cy="34.5" r="2.6" fill="#0b2860"/><circle cx="23" cy="34.5" r="2.6" fill="#0b2860"/><circle cx="44" cy="34.5" r="2.6" fill="#0b2860"/><path d="M20 12a12 12 0 0116 0M23.5 17a7 7 0 019 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="28" cy="22" r="2" fill="#fff"/></svg>',
+  homeC: '<svg viewBox="0 0 48 48"><path d="M24 5L4 22h6v19h28V22h6z" fill="#3b95ff"/><rect x="19.5" y="28" width="9" height="13" rx="2" fill="#fff"/></svg>',
+  repC: '<svg viewBox="0 0 48 48"><rect x="6" y="26" width="9" height="16" rx="2.5" fill="#19b8a6"/><rect x="19.5" y="16" width="9" height="26" rx="2.5" fill="#12a6a0"/><rect x="33" y="6" width="9" height="36" rx="2.5" fill="#0d8392"/></svg>',
+  up: '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+/* ---------------- الرئيسية والقائمة والبيع السريع ---------------- */
+const num = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+const HP_LABEL = { today: "اليوم", week: "الأسبوع", month: "الشهر", all: "الكل" };
+ui.hp = "month";
+function hpRange(k) {
+  const d = new Date(), t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), now = Date.now();
+  if (k === "today") return { from: t0, pf: t0 - 864e5, pt: t0 };
+  if (k === "week") return { from: t0 - 6 * 864e5, pf: t0 - 13 * 864e5, pt: t0 - 6 * 864e5 };
+  if (k === "month") {
+    const from = new Date(d.getFullYear(), d.getMonth(), 1).getTime(), pf = new Date(d.getFullYear(), d.getMonth() - 1, 1).getTime();
+    return { from, pf, pt: Math.min(from, pf + (now - from)) };
+  }
+  return { from: 0, pf: 0, pt: 0 };
+}
+function homeStats() {
+  const r = hpRange(ui.hp), all = Object.values(sales);
+  const cur = all.filter(x => x.at >= r.from), prev = r.pt > r.pf ? all.filter(x => x.at >= r.pf && x.at < r.pt) : [];
+  const sum = a => a.reduce((s, x) => s + (+x.price || 0), 0), t = sum(cur), p = sum(prev);
+  return { total: t, count: cur.length, trend: p > 0 ? Math.round((t - p) / p * 100) : null };
+}
+function chartSvg() {
+  const n = new Date(), days = [];
+  for (let i = 4; i >= 0; i--) days.push({ k: dayKey(new Date(n.getFullYear(), n.getMonth(), n.getDate() - i).getTime()), v: 0 });
+  Object.values(sales).forEach(x => { const d = days.find(z => z.k === dayKey(x.at)); if (d) d.v += +x.price || 0; });
+  const mx = Math.max(1, ...days.map(d => d.v)), cols = ["#19b8a6", "#12a6a0", "#0f949a", "#0d8392", "#0b6f87"];
+  const pts = days.map((d, i) => { const h = 16 + d.v / mx * 84; return { x: 4 + i * 32, h, cx: 15 + i * 32, ty: 122 - h }; });
+  const bars = pts.map((p, i) => `<rect x="${p.x}" y="${p.ty}" width="22" height="${p.h}" rx="5" fill="${cols[i]}"/>`).join("");
+  const line = pts.map(p => p.cx + "," + (p.ty - 12)).join(" ");
+  const a = pts[3], b = pts[4], ax = a.cx, ay = a.ty - 12, bx = b.cx, by = b.ty - 12;
+  const ang = Math.atan2(by - ay, bx - ax), L = 11, W = 9;
+  const tip = [bx + Math.cos(ang) * L, by + Math.sin(ang) * L];
+  const p1 = [bx + Math.cos(ang + Math.PI / 2) * W, by + Math.sin(ang + Math.PI / 2) * W], p2 = [bx + Math.cos(ang - Math.PI / 2) * W, by + Math.sin(ang - Math.PI / 2) * W];
+  return `<svg viewBox="0 0 160 130" aria-hidden="true"><rect x="0" y="124" width="160" height="3" rx="1.5" fill="#d6e2f3"/>${bars}
+    <polyline points="${line}" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="${tip.join(",")} ${p1.join(",")} ${p2.join(",")}" fill="#22c55e" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+function viewHome() {
+  const st = homeStats(), cards = cardsModel();
+  const avail = cards.filter(c => !c.missing && !c.sold && !isEnded(c)).length;
+  const recent = Object.entries(sales).map(([n, x]) => ({ n, ...x })).sort((a, b) => b.at - a.at).slice(0, 5);
+  const trend = st.trend === null ? "" : `<div class="trend ${st.trend < 0 ? "down" : ""}">${CI.up}<span>${Math.abs(st.trend)}%</span><small>عن الفترة السابقة</small></div>`;
+  const qa = (act, ico, txt, extra = "", cnt = "") => `<button class="qbtn" data-act="${act}" ${extra}>${cnt}${CI[ico]}<span>${txt}</span></button>`;
+  const tile = (act, t, label, val, ico) => `<button class="tile" data-act="${act}" ${t ? `data-t="${t}"` : ""}><div><div class="t1">${label}</div><div class="t2">${val}</div></div>${CI[ico]}</button>`;
+  $("#main").innerHTML = `
+    <div class="sales">
+      <div class="sales-body">
+        <div class="sales-txt"><div class="lb">إجمالي المبيعات</div>
+          <div class="amt"><b>${num(st.total)}</b><small>${esc(cfg.cur)}</small></div>${trend}</div>
+        <span class="vline"></span>
+        <div class="sales-chart">${chartSvg()}</div>
+      </div>
+      <div class="seg">${Object.keys(HP_LABEL).map(k => `<button class="chip ${ui.hp === k ? "on" : ""}" data-act="homehp" data-k="${k}">${HP_LABEL[k]}</button>`).join("")}</div>
+    </div>
+    <div class="tiles">
+      ${tile("tab", "cards", "الكروت المتاحة", avail, "ticket")}
+      ${tile("homerep", "", "تم البيع", st.count, "cartg")}
+      ${tile("tab", "pkgs", "الباقات", R.profiles.length, "layers")}
+    </div>
+    ${lowBanner()}
+    <div class="sec">${CI.bolt}<span>إجراءات سريعة</span></div>
+    <div class="qa">
+      ${qa("tab", "gen", "إنشاء كروت", 'data-t="gen"')}
+      ${qa("sell", "sell", "بيع كرت")}
+      ${qa("printdlg", "print", "طباعة")}
+      ${qa("tab", "pkgs", "إدارة الباقات", 'data-t="pkgs"')}
+    </div>
+    <div class="qa">
+      ${qa("tab", "live", "المتصلون الآن", 'data-t="live"', R.active.length ? `<span class="cnt">${R.active.length}</span>` : "")}
+      ${qa("cleandlg", "clean", "تنظيف المنتهية")}
+      ${qa("adduser", "adduser", "إضافة مستخدم")}
+      ${qa("refresh", "refresh", "تحديث")}
+    </div>
+    <div class="sec">${CI.clock}<span>آخر المبيعات</span><button class="more" data-act="homerep">عرض الكل</button></div>
+    ${recent.length ? recent.map(x => `<div class="sale tap" data-act="saleedit" data-n="${esc(x.n)}">${CI.cal}
+      <div class="nm">${esc(x.profile)}<small>${esc(x.n)} • ${esc(new Date(x.at).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" }))}</small></div>
+      <div class="pr">${x.price ? num(x.price) + " " + esc(cfg.cur) : "بدون سعر"}</div><span class="badge ok">مباع</span></div>`).join("")
+      : `<div class="empty">لسه مفيش مبيعات.<br>اضغط «بيع كرت» لتسجيل أول عملية.</div>`}
+    <footer class="credit">${CREDIT}</footer>`;
+}
+A.homehp = d => { ui.hp = d.k; viewHome(); };
+A.homerep = () => { ui.rp = ui.hp; A.tab({ t: "rep" }); };
+A.menu = () => {
+  const it = (k, ico, t) => `<button class="mi ${tab === k ? "on" : ""}" data-act="tab" data-t="${k}">${CI[ico]}<span>${t}</span></button>`;
+  sheet(`<h2>القائمة</h2>
+    ${it("home", "homeC", "الرئيسية")}${it("cards", "ticket", "الكروت")}${it("gen", "gen", "توليد كروت")}${it("pkgs", "pkgs", "الباقات")}
+    ${it("live", "live", "المتصلون الآن")}${it("rep", "repC", "تقرير المبيعات")}${it("set", "setC", "الإعدادات")}
+    <button class="mi" data-act="menurefresh">${CI.refresh}<span>تحديث البيانات</span></button>
+    <footer class="credit">${CREDIT}</footer>`);
+};
+A.menurefresh = () => { closeSheet(); A.refresh(); };
+/* بيع كرت: يختار أقدم كرت متاح (يفضّل المطبوع) من الباقة ويسجّله مباع */
+function sellPool(p) {
+  return cardsModel().filter(c => c.profile === p && !c.missing && !c.sold && !isUsedCard(c) && !isEnded(c));
+}
+A.sell = () => {
+  const by = {};
+  cardsModel().filter(c => !c.missing && !c.sold && !isUsedCard(c) && !isEnded(c) && c.profile && c.profile !== "-").forEach(c => { by[c.profile] = (by[c.profile] || 0) + 1; });
+  const names = Object.keys(by);
+  if (!names.length) {
+    sheet(`<h2>بيع كرت</h2><div class="empty">مفيش كروت متاحة للبيع دلوقتي.<br>اعمل كروت جديدة الأول.</div>
+      <button class="btn acc" style="width:100%" data-act="tab" data-t="gen">إنشاء كروت</button>`);
+    return;
+  }
+  sheet(`<h2>بيع كرت</h2>
+    <label>الباقة</label><select id="sl_p">${names.map(n => `<option value="${esc(n)}">${esc(n)} — متاح ${by[n]}${prices[n] ? " • " + fmtMoney(prices[n]) : ""}</option>`).join("")}</select>
+    <label>سعر البيع (${esc(cfg.cur)}) — 0 يعني مجاني</label><input id="sl_price" type="number" min="0" step="0.5" inputmode="decimal">
+    <p class="hint">بيختار أقدم كرت مطبوع متاح في الباقة (ولو مفيش مطبوع، أقدم كرت متاح) ويسجّله مباع.</p>
+    <button class="btn acc" style="width:100%;margin-top:14px" data-act="sell_ok">بيع الكرت</button>`);
+  const sync = () => { $("#sl_price").value = prices[$("#sl_p").value] || ""; };
+  $("#sl_p").onchange = sync; sync();
+};
+A.sell_ok = () => {
+  const p = $("#sl_p").value, raw = $("#sl_price").value, pool = sellPool(p), pr = pool.filter(x => x.printed);
+  const c = (pr.length ? pr : pool).slice(-1)[0];
+  if (!c) return toast("مفيش كروت متاحة في الباقة دي", 1);
+  const v = raw === "" ? (prices[p] || 0) : Math.max(0, +raw || 0);
+  setSold(c.name, true); sales[c.name].price = v; if (v !== (prices[p] || 0)) sales[c.name].custom = true;
+  saveLocal(); saveSales(); render();
+  sheet(`<h2>تم البيع ✓</h2><div class="sold-code">${esc(c.name)}</div>
+    <div class="kv"><span>الباقة</span><span>${esc(p)}</span></div>
+    ${c.pass && c.pass !== c.name ? `<div class="kv"><span>كلمة المرور</span><span>${esc(c.pass)}</span></div>` : ""}
+    <div class="kv"><span>السعر</span><span>${esc(fmtMoney(v))}</span></div>
+    <div class="row wrap" style="margin-top:14px">
+      <button class="btn grow" data-act="copycode" data-c="${esc(c.name)}">نسخ الكود</button>
+      <button class="btn acc grow" data-act="onepdf" data-n="${esc(c.name)}">طباعة / مشاركة</button>
+      <button class="btn ghost grow" data-act="ovclose2">تم</button></div>`);
+};
+A.ovclose2 = closeSheet;
+A.copycode = d => { try { navigator.clipboard.writeText(d.c).then(() => toast("تم نسخ الكود"), () => toast(d.c)); } catch (e) { toast(d.c); } };
+A.tab = d => { closeSheet(); tab = d.t; ui.selMode = false; ui.sel.clear(); render(); };
+A.login = () => guard(async () => {
+  cfg.ip = $("#ip").value.trim(); cfg.ip2 = $("#ip2").value.trim(); cfg.act = ""; resetAddr(); cfg.user = $("#un").value.trim(); cfg.pass = $("#pw").value; cfg.out = false; saveCfg();
+  await load(); if (cfg.capfixed !== 6) { try { await ensureCutoff(); } catch (e) {} }
+  toast("تم الاتصال بنجاح"); render();
+});
+A.lowgen = d => { tab = "gen"; ui.selMode = false; ui.sel.clear(); render(); const sl = $("#g_prof"); if (sl) sl.value = d.p; };
+A.filter = d => { ui.filter = d.f; viewCards(); };
+A.refresh = () => guard(async () => { await load(); await purgeFinished(); render(); toast("تم التحديث"); });
+A.selmode = () => { ui.selMode = !ui.selMode; ui.sel.clear(); viewCards(); };
+A.pick = d => { ui.sel.has(d.n) ? ui.sel.delete(d.n) : ui.sel.add(d.n); renderList(); };
+A.selunsold = () => { filtered().filter(c => !c.sold).forEach(c => ui.sel.add(c.name)); renderList(); };
+function profOf(n) { const l = local[n] || {}; const up = R.ups.find(x => x.user === n); return l.profile || (up && up.profile) || "-"; }
+function setSold(n, v) {
+  const l = local[n] = local[n] || {}; l.sold = v; l.soldAt = v ? Date.now() : null; if (v) delete l.noAuto; else l.noAuto = true;
+  if (v) { const pr = profOf(n); sales[n] = { profile: pr, price: prices[pr] || 0, at: l.soldAt }; } else delete sales[n];
+}
+A.sold = (d, t, e) => {
+  e.stopPropagation(); setSold(d.n, !(local[d.n] && local[d.n].sold)); saveLocal(); saveSales(); closeSheet(); viewCards();
+};
+A.marksold = () => { ui.sel.forEach(n => setSold(n, true)); saveLocal(); saveSales(); ui.sel.clear(); viewCards(); toast("تم تعليمها كمباعة"); };
+A.detail = d => {
+  const c = cardsModel().find(x => x.name === d.n); if (!c) return;
+  const [lab] = stateLabel(c.state); const u = c.raw;
+  const kv = (k, v) => v === undefined || v === "" || v === null ? "" : `<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`;
+  sheet(`<h2>تفاصيل الكرت</h2>
+    ${kv("الكود (اسم المستخدم)", c.name)}${c.pass && c.pass !== c.name ? kv("كلمة المرور", c.pass) : ""}${kv("الباقة", c.profile)}${kv("الحالة", lab)}
+    ${kv("البيع", c.sold ? "مباع" + (c.soldAt ? " — " + new Date(c.soldAt).toLocaleString("ar-EG") : "") : "غير مباع")}
+    ${kv("سعر البيع", sales[c.name] ? fmtMoney(sales[c.name].price) : "")}${kv("انتهاء الباقة", c.end)}${kv("وقت الاستخدام", u["uptime-used"])}
+    ${kv("تحميل", u["download-used"] !== undefined ? fmtBytes(u["download-used"]) : "")}${kv("رفع", u["upload-used"] !== undefined ? fmtBytes(u["upload-used"]) : "")}
+    ${kv("آخر ظهور", u["last-seen"])}${kv("تاريخ الإنشاء", c.created ? new Date(c.created).toLocaleString("ar-EG") : "")}
+    <div class="row wrap" style="margin-top:14px">
+      <button class="btn acc grow" data-act="sold" data-n="${esc(c.name)}">${c.sold ? "إلغاء البيع" : "تم البيع"}</button>
+      ${c.sold ? (sales[c.name] ? `<button class="btn grow" data-act="saleedit" data-n="${esc(c.name)}">تعديل سعر البيع</button>` : "") : `<button class="btn grow" data-act="sellat" data-n="${esc(c.name)}">بيع بسعر آخر</button>`}
+      <button class="btn grow" data-act="onepdf" data-n="${esc(c.name)}">طباعة / مشاركة</button>
+      <button class="btn bad grow" data-act="deluser" data-n="${esc(c.name)}">حذف</button></div>`);
+};
+A.sellat = d => {
+  const pr = profOf(d.n), def = prices[pr] || "";
+  sheet(`<h2>بيع الكرت ${esc(d.n)} بسعر مختلف</h2>
+    <p class="hint">سعر الباقة ${esc(pr)}: ${def ? fmtMoney(def) : "غير محدد"}. السعر هنا للكرت ده بس.</p>
+    <label>سعر البيع (${esc(cfg.cur)}) — 0 يعني مجاني</label><input id="sa_p" type="number" min="0" step="0.5" inputmode="decimal" value="${def}">
+    <button class="btn acc" style="width:100%;margin-top:12px" data-act="sellat_ok" data-n="${esc(d.n)}">تأكيد البيع</button>`);
+};
+A.sellat_ok = d => {
+  const raw = $("#sa_p").value, v = raw === "" ? (prices[profOf(d.n)] || 0) : Math.max(0, +raw || 0);
+  setSold(d.n, true); sales[d.n].price = v; sales[d.n].custom = true; saveLocal(); saveSales(); closeSheet(); render(); toast("تم البيع بسعر " + fmtMoney(v));
+};
+A.saleedit = d => {
+  const x = sales[d.n]; if (!x) return;
+  sheet(`<h2>تعديل بيع ${esc(d.n)}</h2>
+    <div class="kv"><span>الباقة</span><span>${esc(x.profile)}</span></div>
+    <div class="kv"><span>وقت البيع</span><span>${esc(new Date(x.at).toLocaleString("ar-EG"))}</span></div>
+    <label>سعر البيع (${esc(cfg.cur)})</label><input id="se_p" type="number" min="0" step="0.5" inputmode="decimal" value="${x.price || ""}">
+    <p class="hint">سعر الباقة الحالي: ${prices[x.profile] ? fmtMoney(prices[x.profile]) : "غير محدد"}</p>
+    <div class="row wrap" style="margin-top:12px"><button class="btn acc grow" data-act="saleedit_ok" data-n="${esc(d.n)}">حفظ السعر</button>
+    <button class="btn bad grow" data-act="salecancel" data-n="${esc(d.n)}">إلغاء البيع</button></div>`);
+};
+A.saleedit_ok = d => {
+  const x = sales[d.n]; if (!x) return;
+  x.price = Math.max(0, +$("#se_p").value || 0); x.custom = true; saveSales(); closeSheet(); render(); toast("تم تعديل السعر");
+};
+A.salecancel = d => guard(async () => {
+  if (!await ask("إلغاء بيع الكرت " + d.n + "؟", "إلغاء البيع")) return;
+  delete sales[d.n]; if (local[d.n]) { local[d.n].sold = false; local[d.n].soldAt = null; local[d.n].noAuto = true; }
+  saveLocal(); saveSales(); closeSheet(); render(); toast("تم إلغاء البيع");
+});
+A.onepdf = d => { closeSheet(); ui.sel = new Set([d.n]); A.printdlg(); };
+A.deluser = d => guard(async () => {
+  if (!await ask("حذف الكرت " + d.n + "؟", "حذف")) return;
+  await removeUsers([d.n]); closeSheet(); viewCards(); toast("تم الحذف");
+});
+A.delsel = () => guard(async () => {
+  if (!ui.sel.size || !await ask("حذف " + ui.sel.size + " كرت؟", "حذف")) return;
+  const n = await removeUsers([...ui.sel]); ui.sel.clear(); ui.selMode = false; viewCards(); toast("تم حذف " + n + " كرت");
+});
+async function removeUsers(names) {
+  let n = 0;
+  for (const name of names) {
+    const u = R.users.find(x => x.name === name);
+    if (!u) { delete local[name]; n++; continue; }
+    for (const a of R.active.filter(x => x.user === name)) { try { await api("DELETE", "/ip/hotspot/active/" + a[".id"]); } catch (e) {} }
+    try { for (const h of (await list("/ip/hotspot/user")).filter(x => x.name === name)) await api("DELETE", "/ip/hotspot/user/" + h[".id"]); } catch (e) {}
+    for (const up of R.ups.filter(x => x.user === name)) { try { await api("DELETE", "/user-manager/user-profile/" + up[".id"]); } catch (e) {} }
+    await api("DELETE", "/user-manager/user/" + u[".id"]); delete local[name]; n++;
+  }
+  saveLocal(); await load(); return n;
+}
+A.adduser = () => {
+  const opts = R.profiles.map(p => `<option>${esc(p.name)}</option>`).join("");
+  sheet(`<h2>إضافة مستخدم</h2>
+    <label>رقم الكرت</label><input id="n_u" dir="ltr" autocapitalize="off">
+    <label>الباقة</label><select id="n_prof"><option value="">بدون باقة</option>${opts}</select>
+    <button class="btn acc" style="width:100%;margin-top:16px" data-act="adduser_ok">إضافة</button>`);
+};
+A.adduser_ok = () => guard(async () => {
+  const name = $("#n_u").value.trim(), prof = $("#n_prof").value, pass = name;
+  if (!name) throw new Error("اكتب رقم الكرت.");
+  await api("PUT", "/user-manager/user", { name, password: pass });
+  if (prof) await api("PUT", "/user-manager/user-profile", { user: name, profile: prof });
+  local[name] = { pass, profile: prof, created: Date.now(), sold: false }; saveLocal();
+  closeSheet(); await load(); render(); toast("تمت الإضافة");
+});
+
+/* توليد الكروت */
+function rnd(len, set) { const a = new Uint32Array(len); crypto.getRandomValues(a); return [...a].map(x => set[x % set.length]).join(""); }
+A.genprint = () => A.gen({ print: true });
+A.gen = d => guard(async () => {
+  if (ui.busy) return;
+  const profile = $("#g_prof").value, n = Math.min(200, Math.max(1, +$("#g_n").value || 1));
+  const len = Math.min(12, Math.max(3, +$("#g_len").value || 6)), pre = $("#g_pre").value.trim();
+  const set = $("#g_set").value === "d" ? "0123456789" : "abcdefghjkmnpqrstuvwxyz23456789";
+  const same = $("#g_pw").value === "same";
+  const exist = new Set(R.users.map(u => u.name)); const made = []; let fail = 0, lastErr = "";
+  ui.busy = true; const box = $("#gprog");
+  const batch = Date.now();
+  for (let i = 0; i < n; i++) {
+    box.innerHTML = `<div class="prog"><i style="width:${Math.round(i / n * 100)}%"></i></div><p class="hint">${i} / ${n}</p>`;
+    let code, tries = 0; do { code = pre + rnd(len, set); tries++; } while (exist.has(code) && tries < 50);
+    exist.add(code);
+    const pass = same ? code : rnd(len, set);
+    try {
+      await api("PUT", "/user-manager/user", { name: code, password: pass });
+      await api("PUT", "/user-manager/user-profile", { user: code, profile });
+      local[code] = { pass, profile, created: Date.now(), sold: false, batch }; made.push(code);
+    } catch (e) { fail++; lastErr = e.message; if (fail >= 3) break; }
+  }
+  ui.busy = false; saveLocal();
+  try { await load(); } catch (e) {}
+  box.innerHTML = `<div class="prog"><i style="width:100%"></i></div>
+    <p><b>تم إنشاء ${made.length} كرت</b>${fail ? ` <span class="badge bad">فشل ${fail}</span>` : ""}</p>${lastErr ? `<p class="hint">${esc(lastErr)}</p>` : ""}
+    <div class="row wrap"><button class="btn acc grow" data-act="printbatch" data-b="${batch}">طباعة / مشاركة</button>
+    <button class="btn grow" data-act="tab" data-t="cards">عرض الكروت</button></div>`;
+  if (d && d.print && made.length) A.printbatch({ b: String(batch) });
+});
+A.printbatch = d => { ui.sel = new Set(Object.keys(local).filter(k => String(local[k].batch) === d.b)); const f = [...ui.sel][0]; ui.pr.prof = f ? local[f].profile : ""; A.printdlg(); };
+
+/* الباقات */
+A.addpkg = () => sheet(`<h2>باقة جديدة</h2>
+  <label>اسم الباقة</label><input id="p_name" dir="ltr" placeholder="مثال: cafe-1h" autocapitalize="off">
+  <label>مدة الاستخدام</label><div class="row"><input id="p_up" type="number" min="0" placeholder="1" inputmode="decimal">
+    <select id="p_upu"><option value="m">دقيقة</option><option value="h" selected>ساعة</option><option value="d">يوم</option></select></div>
+  <label>سرعة التحميل / الرفع (ميجا) — اتركها فارغة لو غير محدودة</label>
+  <div class="row"><input id="p_rx" type="number" min="0" step="0.5" placeholder="2" inputmode="decimal"><input id="p_tx" type="number" min="0" step="0.5" placeholder="2" inputmode="decimal"></div>
+  <label>حد الاستهلاك — اختياري (اتركه فارغاً لو غير محدود)</label>
+  <div class="row"><input id="p_cap" type="number" min="0" step="any" placeholder="مثال: 200" inputmode="decimal">
+    <select id="p_capu"><option value="mb" selected>ميجا (MB)</option><option value="gb">جيجا (GB)</option></select></div>
+  <label>صلاحية الكرت بعد أول استخدام</label><div class="row"><input id="p_val" type="number" min="1" value="1" inputmode="numeric">
+    <select id="p_valu"><option value="h">ساعة</option><option value="d" selected>يوم</option><option value="w">أسبوع</option></select></div>
+  <label>سعر الباقة (${esc(cfg.cur)}) — يظهر على الكرت وفي التقرير</label><input id="p_price" type="number" min="0" step="0.5" inputmode="decimal">
+  <button class="btn acc" style="width:100%;margin-top:16px" data-act="addpkg_ok">حفظ الباقة</button>`);
+A.addpkg_ok = () => guard(async () => {
+  const name = $("#p_name").value.trim().replace(/\s+/g, "-");
+  if (!name) throw new Error("اكتب اسم الباقة.");
+  if (R.profiles.some(p => p.name === name)) throw new Error("اسم الباقة موجود بالفعل.");
+  const up = +$("#p_up").value, rx = +$("#p_rx").value, tx = +$("#p_tx").value || rx;
+  const cap = +$("#p_cap").value, capMb = cap > 0 ? ($("#p_capu").value === "gb" ? cap * 1024 : cap) : 0;
+  const lims = [];
+  if (up > 0) lims.push({ name: name + "-up", "uptime-limit": up + $("#p_upu").value });
+  if (rx > 0) lims.push({ name: name + "-rate", "rate-limit-rx": rx + "M", "rate-limit-tx": tx + "M" });
+  if (capMb > 0) lims.push({ name: name + "-cap", "transfer-limit": Math.round(capMb) + "M" });
+  const prof = { name, validity: ($("#p_val").value || 1) + $("#p_valu").value, "starts-when": "first-auth" };
+  await api("PUT", "/user-manager/profile", prof);
+  for (const l of lims) {
+    await api("PUT", "/user-manager/limitation", l);
+    await api("PUT", "/user-manager/profile-limitation", { profile: name, limitation: l.name });
+  }
+  const pr = +$("#p_price").value || 0; if (pr > 0) { prices[name] = pr; savePrices(); }
+  try { await ensureCutoff(); } catch (e) {}
+  closeSheet(); await load(); render(); toast("تمت إضافة الباقة");
+});
+A.setprice = d => {
+  sheet(`<h2>سعر الباقة ${esc(d.n)}</h2><label>السعر (${esc(cfg.cur)})</label><input id="sp" type="number" min="0" step="0.5" inputmode="decimal" value="${prices[d.n] || ""}">
+    <p class="hint">السعر الجديد يسري على المبيعات القادمة، والمبيعات القديمة اللي كانت بدون سعر بتتحسب بيه. المبيعات اللي ليها سعر قبل كده تحتفظ بسعرها.</p>
+    <button class="btn acc" style="width:100%;margin-top:12px" data-act="setprice_ok" data-n="${esc(d.n)}">حفظ</button>`);
+};
+A.setprice_ok = d => { const v = +$("#sp").value || 0; if (v > 0) { prices[d.n] = v; Object.values(sales).forEach(x => { if (x.profile === d.n && !x.price && !x.custom) x.price = v; }); saveSales(); } else delete prices[d.n]; savePrices(); closeSheet(); viewPkgs(); toast("تم حفظ السعر"); };
+A.delpkg = d => guard(async () => {
+  const used = R.ups.filter(x => x.profile === d.n).length;
+  if (!await ask("حذف الباقة " + d.n + (used ? " (مرتبطة بـ " + used + " كرت)" : "") + "؟", "حذف")) return;
+  const mine = R.plims.filter(p => p.profile === d.n);
+  for (const up of R.ups.filter(x => x.profile === d.n)) await api("DELETE", "/user-manager/user-profile/" + up[".id"]);
+  for (const p of mine) await api("DELETE", "/user-manager/profile-limitation/" + p[".id"]);
+  const prof = R.profiles.find(p => p.name === d.n); if (prof) await api("DELETE", "/user-manager/profile/" + prof[".id"]);
+  for (const p of mine) {
+    const shared = R.plims.some(x => x.limitation === p.limitation && x.profile !== d.n);
+    const lim = R.lims.find(l => l.name === p.limitation);
+    if (lim && !shared) { try { await api("DELETE", "/user-manager/limitation/" + lim[".id"]); } catch (e) {} }
+  }
+  delete prices[d.n]; savePrices(); await load(); render(); toast("تم حذف الباقة");
+});
+A.kick = d => guard(async () => { await api("DELETE", "/ip/hotspot/active/" + d.id); toast("تم الفصل"); viewLive(); });
+
+/* الإعدادات */
+A.savecfg = () => guard(async () => {
+  const g = id => { const e = $(id); return e ? e.value : undefined; };
+  if (g("#s_cafe") !== undefined) cfg.cafe = g("#s_cafe").trim() || "الكافيه";
+  if (g("#s_ssid") !== undefined) cfg.ssid = g("#s_ssid").trim();
+  if (g("#s_cur") !== undefined) { cfg.cur = g("#s_cur").trim() || "جنيه"; cfg.autoclean = g("#s_auto") === "1"; if (g("#s_low") !== undefined) cfg.lowstock = Math.max(0, parseInt(g("#s_low")) || 0); }
+  if (g("#s_qr") !== undefined) cfg.qrbase = g("#s_qr").trim();
+  if (g("#s_phone") !== undefined) { cfg.phone = g("#s_phone").trim(); cfg.note = g("#s_note").trim(); }
+  if (g("#s_ip") !== undefined) { cfg.ip = g("#s_ip").trim(); cfg.ip2 = (g("#s_ip2") || "").trim(); cfg.act = ""; resetAddr(); cfg.user = g("#s_un").trim(); cfg.pass = g("#s_pw"); }
+  saveCfg(); await load(); render(); toast("تم الحفظ والاتصال بنجاح");
+});
+
+/* ---------- إعدادات الراوتر: محاولة أكتر من طريقة (الراوترات الجديدة بتختلف في REST) ---------- */
+const norm = v => { v = String(v); return v === "yes" ? "true" : v === "no" ? "false" : v; };
+async function setSingle(path, body) {
+  const errs = [];
+  for (const [m, p] of [["POST", path + "/set"], ["PATCH", path], ["POST", path]]) {
+    try { await api(m, p, body); return; }
+    catch (e) { if (e.net || /اسم المستخدم|تعذر الاتصال/.test(e.message)) throw e; errs.push(e.message); }
+  }
+  try {   // يمكن الإعداد مفعّل أصلاً
+    const cur = await api("GET", path); const c = Array.isArray(cur) ? cur[0] : cur;
+    if (c && Object.keys(body).every(k => norm(c[k]) === norm(body[k]))) return;
+  } catch (e) {}
+  throw new Error(errs[0] || "فشل تطبيق الإعداد");
+}
+/* فحص سريع قبل أي تفعيل: نسخة RouterOS + وجود باكج User Manager + صلاحيات اليوزر */
+async function preflight() {
+  let res;
+  try { res = await api("GET", "/system/resource"); }
+  catch (e) { if (/403|forbidden|not allowed/i.test(e.message)) throw new Error("يوزر التطبيق ملوش صلاحية rest-api. اعمل له group فيه: read,write,api,rest-api,test"); throw e; }
+  const r = Array.isArray(res) ? res[0] : res;
+  const ver = r && r.version ? String(r.version) : "";
+  if (ver && parseInt(ver) < 7) throw new Error("الراوتر نسخته " + ver + ". التطبيق محتاج RouterOS 7 أو أحدث.");
+  try { await api("GET", "/user-manager"); }
+  catch (e) {
+    if (/no such|not found|404|bad command/i.test(e.message)) throw new Error("باكج User Manager مش متسطّب على الميكروتك. نزّل باكج user-manager من mikrotik.com/download وارفعه في Files وأعد تشغيل الراوتر.");
+    throw e;
+  }
+  return ver;
+}
+function resultSheet(title, rows) {
+  sheet(`<h2>${esc(title)}</h2>${rows.map(([ok, t]) => `<p class="hint" style="color:${ok ? "inherit" : "#b3261e"}">${ok ? "✔" : "✘"} ${esc(t)}</p>`).join("")}<button class="btn ghost" style="width:100%;margin-top:12px" data-act="ovclose">إغلاق</button>`);
+}
+
+/* ---------- اكتشاف الميكروتك تلقائياً ---------- */
+const PLG = () => (window.Capacitor && window.Capacitor.Plugins) || {};
+async function probeHost(ip, ct) {
+  const CH = PLG().CapacitorHttp; if (!CH) return null;
+  try {
+    const r = await CH.request({ url: `http://${ip}/rest/system/identity`, method: "GET", headers: { Authorization: "Basic " + b64(cfg.user + ":" + cfg.pass) }, connectTimeout: ct, readTimeout: 2500 });
+    const d = r.data;
+    if (r.status === 200 && d && typeof d === "object" && d.name !== undefined) return { ip, name: d.name, ok: true };
+    if (r.status === 401 && d && typeof d === "object" && (d.error === 401 || d.message === "Unauthorized")) return { ip, name: "", ok: false };
+  } catch (e) {}
+  return null;
+}
+async function discover(setMsg) {
+  let n = {}; try { if (PLG().NetInfo) n = await PLG().NetInfo.getNet(); } catch (e) {}
+  const first = [...new Set([n.gateway, ...addrs().map(a => a.split(":")[0])].filter(Boolean))];
+  const found = new Map();
+  setMsg("بفحص العناوين المعروفة...");
+  await Promise.all(first.map(async ip => { const r = await probeHost(ip, 2500); if (r) found.set(ip, r); }));
+  const base = String(n.ip || n.gateway || "").split(".").slice(0, 3).join(".");
+  if (!found.size && base) {
+    const todo = []; for (let i = 1; i < 255; i++) todo.push(base + "." + i);
+    let done = 0;
+    const worker = async () => { while (todo.length) { const ip = todo.pop(); const r = await probeHost(ip, 900); if (r) found.set(ip, r); setMsg("بفحص الشبكة " + base + ".x ... " + Math.round(++done / 2.54) + "%"); } };
+    await Promise.all(Array.from({ length: 40 }, worker));
+  }
+  return { found: [...found.values()], gw: n.gateway, ip: n.ip, native: !!PLG().NetInfo };
+}
+A.discover = async () => {
+  const u = $("#un"), pw = $("#pw"); if (u) { cfg.user = u.value.trim() || cfg.user; cfg.pass = pw.value; }
+  sheet(`<h2>اكتشاف الراوتر</h2><p class="hint" id="dmsg">بدأ البحث...</p>`);
+  const r = await discover(m => { const e = $("#dmsg"); if (e) e.textContent = m; });
+  if (!r.found.length) {
+    sheet(`<h2>مش لاقي ميكروتك</h2><p class="hint">اتأكد إن الموبايل على واي فاي${r.native ? "" : " (الاكتشاف الكامل بيشتغل في تطبيق الأندرويد بس)"}، وإن خدمة www شغالة على الميكروتك ومسموح لعنوان الموبايل: <span dir="ltr">/ip service set www disabled=no address=&lt;شبكتك&gt;</span></p><button class="btn ghost" style="width:100%" data-act="ovclose">إغلاق</button>`);
+    return;
+  }
+  sheet(`<h2>لقيت ${r.found.length > 1 ? "الأجهزة دي" : "الراوتر ده"}</h2><p class="hint">اضغط على العنوان اللي تستخدمه${r.gw ? " (بوابة الشبكة الحالية: " + esc(r.gw) + ")" : ""}</p>` +
+    r.found.map(f => `<button class="btn" style="width:100%;margin-top:8px" data-act="usefound" data-ip="${esc(f.ip)}" dir="ltr">${esc(f.ip)}${f.name ? " — " + esc(f.name) : " — ميكروتك (محتاج يوزر/باسورد)"}</button>`).join("") +
+    `<button class="btn ghost" style="width:100%;margin-top:12px" data-act="ovclose">إلغاء</button>`);
+};
+A.usefound = d => {
+  const ip = d.ip, net3 = x => String(x || "").split(":")[0].split(".").slice(0, 3).join(".");
+  if (!cfg.ip || net3(cfg.ip) === net3(ip)) cfg.ip = ip; else cfg.ip2 = ip;
+  cfg.act = ""; resetAddr(); saveCfg(); closeSheet(); render(); toast("تم حفظ العنوان " + ip);
+};
+A.useprof = async () => {
+  try { await preflight(); await setSingle("/user-manager", { "use-profiles": "yes" }); toast("تم تفعيل Use Profiles"); }
+  catch (e) { resultSheet("تعذر تفعيل Use Profiles", [[false, e.message || String(e)]]); }
+};
+/* سجل بيع على الراوتر نفسه قبل حذف أي كرت (ملاحظة في /system script + سطر في الـ log)، عشان البيع ميضيعش لو التطبيق مقفول */
+const REC_SALE = ':do { :local sn ("sold-" . $u); :if ([:len [/system script find where name=$sn]] = 0) do={ /system script add name=$sn source="#" policy=read comment=("CC|" . $u . "|" . $p . "|" . [/system clock get date] . " " . [/system clock get time]) }; :log info ("cafecards sold " . $u . " " . $p) } on-error={}; ';
+/* تفعيل الفصل التلقائي عند انتهاء الحجم/الوقت (يتنفذ تلقائياً مع كل باقة جديدة) */
+async function ensureCutoff() {
+  const done = [], fail = [];
+  const step = async (name, fn) => { try { await fn(); done.push(name); } catch (e) { fail.push([name, e.message]); } };
+  const SECRET = "cafecards";
+  await step("تفعيل Use Profiles", () => setSingle("/user-manager", { "use-profiles": "yes" }));
+  await step("ربط User Manager بالراوتر (router)", async () => {
+    const rs = await list("/user-manager/router");
+    if (!rs.length) await api("PUT", "/user-manager/router", { name: "local", address: "127.0.0.1", "shared-secret": SECRET });
+  });
+  await step("عميل RADIUS للـ Hotspot", async () => {
+    const rs = await list("/user-manager/router");
+    const secret = ((rs.find(r => r.address === "127.0.0.1") || rs[0] || {})["shared-secret"]) || SECRET;
+    const rad = await list("/radius");
+    if (!rad.some(r => String(r.service || "").includes("hotspot"))) await api("PUT", "/radius", { service: "hotspot", address: "127.0.0.1", secret });
+  });
+  await step("تفعيل use-radius في الـ Hotspot", async () => {
+    for (const p of await list("/ip/hotspot/profile")) if (norm(p["use-radius"]) !== "true") await api("PATCH", "/ip/hotspot/profile/" + p[".id"], { "use-radius": "yes" });
+  });
+  await step("RADIUS incoming (الفصل)", () => setSingle("/radius/incoming", { accept: "yes", port: "3799" }));
+  await step("تحديث الجلسة كل دقيقة", async () => {
+    const ps = await list("/ip/hotspot/profile");
+    if (!ps.length) throw new Error("لا يوجد Hotspot Profile");
+    for (const p of ps) await api("PATCH", "/ip/hotspot/profile/" + p[".id"], { "radius-interim-update": "1m" });
+  });
+  await step("منفذ الفصل coa-port", async () => {
+    const rs = await list("/user-manager/router");
+    for (const r of rs) await api("PATCH", "/user-manager/router/" + r[".id"], { "coa-port": "3799" });
+  });
+  await step("بداية الباقة عند أول دخول", async () => {
+    for (const pr of await list("/user-manager/profile")) {
+      if (pr["starts-when"] !== "first-auth") await api("PATCH", "/user-manager/profile/" + pr[".id"], { "starts-when": "first-auth" });
+    }
+  });
+  await step("حذف الكروت المنتهية تلقائياً", async () => {
+    const src = ':foreach i in=[/user-manager user-profile find where state="used" || state="ended" || state="expired"] do={ :local u [/user-manager user-profile get $i user]; :local p [/user-manager user-profile get $i profile]; ' + REC_SALE + ':do { /ip hotspot active remove [find where user=$u] } on-error={}; :do { /ip hotspot user remove [find where name=$u] } on-error={}; /user-manager user remove [find where name=$u] }';
+    const pol = "read,write,policy,test";
+    const sc = (await list("/system/script")).find(x => x.name === "clean-cards");
+    if (sc) await api("PATCH", "/system/script/" + sc[".id"], { source: src, policy: pol });
+    else await api("PUT", "/system/script", { name: "clean-cards", source: src, policy: pol });
+    const sh = (await list("/system/scheduler")).find(x => x.name === "clean-cards");
+    const body = { interval: "1m", "on-event": "clean-cards", policy: pol };
+    if (sh) await api("PATCH", "/system/scheduler/" + sh[".id"], body);
+    else await api("PUT", "/system/scheduler", Object.assign({ name: "clean-cards" }, body));
+  });
+  await step("حذف الكروت عند انتهاء الحجم/الوقت", async () => {
+    const src = ':do { :foreach up in=[/user-manager user-profile find] do={ :local u [/user-manager user-profile get $up user]; :local p [/user-manager user-profile get $up profile]; :local ids [/user-manager user find where name=$u]; :if ([:len $ids] > 0) do={ :local used [:totime [/user-manager user get ($ids->0) uptime-used]]; :foreach pl in=[/user-manager profile-limitation find where profile=$p] do={ :local lm [/user-manager profile-limitation get $pl limitation]; :local lid [/user-manager limitation find where name=$lm]; :if ([:len $lid] > 0) do={ :local lim [:totime [/user-manager limitation get ($lid->0) uptime-limit]]; :if ($lim > 0s && $used >= $lim) do={ ' + REC_SALE + ':do { /ip hotspot active remove [find where user=$u] } on-error={}; :do { /ip hotspot user remove [find where name=$u] } on-error={}; :do { /user-manager user remove [/user-manager user find where name=$u] } on-error={} } } } } } } on-error={}';
+    const pol = "read,write,policy,test";
+    const sc = (await list("/system/script")).find(x => x.name === "clean-limits");
+    if (sc) await api("PATCH", "/system/script/" + sc[".id"], { source: src, policy: pol });
+    else await api("PUT", "/system/script", { name: "clean-limits", source: src, policy: pol });
+    const sh = (await list("/system/scheduler")).find(x => x.name === "clean-limits");
+    const body = { interval: "1m", "on-event": "clean-limits", policy: pol };
+    if (sh) await api("PATCH", "/system/scheduler/" + sh[".id"], body);
+    else await api("PUT", "/system/scheduler", Object.assign({ name: "clean-limits" }, body));
+  });
+  if (!fail.length) { cfg.capfixed = 6; saveCfg(); }
+  return { done, fail };
+}
+A.fixcap = async () => {
+  try {
+    await preflight();
+    const { done, fail } = await ensureCutoff();
+    resultSheet(fail.length ? "تم جزئياً — راجع الأخطاء" : "تم التفعيل. جرّب كرت جديد.", [...done.map(n => [true, n]), ...fail.map(([n, m]) => [false, n + ": " + m])]);
+  } catch (e) { resultSheet("تعذر التفعيل", [[false, e.message || String(e)]]); }
+};
+/* رابط صفحة دخول الهوتسبوت: الأفضل IP الراوتر على واجهة الهوتسبوت (بيشتغل حتى لو الـ DNS مش شغال عند الزبون) */
+async function detectLoginUrl() {
+  let hs = []; try { hs = await list("/ip/hotspot"); } catch (e) {}
+  if (!hs.length) throw new Error("مفيش Hotspot متعمل على الراوتر.");
+  const addr = await list("/ip/address");
+  for (const h of hs) { const a = addr.find(x => x.interface === h.interface && !/^(yes|true)$/.test(String(x.disabled))); if (a) return "http://" + String(a.address).split("/")[0] + "/login"; }
+  const profs = await list("/ip/hotspot/profile");
+  for (const p of profs) { const ha = p["hotspot-address"]; if (ha && ha !== "0.0.0.0") return "http://" + ha + "/login"; }
+  for (const p of profs) if (p["dns-name"]) return "http://" + p["dns-name"] + "/login";
+  throw new Error("مقدرتش أعرف عنوان الهوتسبوت. اكتبه يدوي في خانة الرابط.");
+}
+A.qrsetup = async () => {
+  const rows = [];
+  try {
+    await preflight();
+    const url = await detectLoginUrl(); cfg.qrbase = url; saveCfg(); rows.push([true, "رابط الدخول للـ QR: " + url]);
+    let any = false;
+    for (const p of await list("/ip/hotspot/profile")) {
+      const lb = String(p["login-by"] || "");
+      if (/http-pap/.test(lb)) continue;
+      await api("PATCH", "/ip/hotspot/profile/" + p[".id"], { "login-by": (lb ? lb + "," : "http-chap,") + "http-pap" });
+      rows.push([true, "تفعيل الدخول بالرابط (http-pap) في البروفايل " + (p.name || "")]); any = true;
+    }
+    if (!any) rows.push([true, "الدخول بالرابط (http-pap) مفعّل بالفعل"]);
+    if (tab === "set") viewSet();
+    resultSheet("تم تجهيز الدخول بالـ QR", rows);
+  } catch (e) { rows.push([false, e.message || String(e)]); resultSheet("تعذر التجهيز", rows); }
+};
+A.logout = async () => { if (await ask("تسجيل الخروج؟", "خروج")) { cfg.out = true; saveCfg(); render(); } };
+A.backup = () => guard(async () => { await shareFile("cafe-cards-backup.json", new Blob([JSON.stringify({ v: 2, local, prices, sales })], { type: "application/json" })); });
+A.restore = () => {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
+  i.onchange = () => i.files[0].text().then(t => { const j = JSON.parse(t); if (j.v === 2) { Object.assign(local, j.local); Object.assign(prices, j.prices); Object.assign(sales, j.sales); savePrices(); saveSales(); } else Object.assign(local, j); saveLocal(); toast("تم الاستيراد"); render(); }).catch(() => toast("ملف غير صالح", 1));
+  i.click();
+};
+
+/* ---------------- تنظيف الكروت المنتهية ---------------- */
+const cleanList = mode => cardsModel().filter(c => !c.missing && isEnded(c) && (mode === "ended" || c.sold));
+function clCount() { $("#cl_count").textContent = "عدد الكروت المطابقة: " + cleanList($("#cl_mode").value).length; }
+A.cleandlg = () => {
+  sheet(`<h2>تنظيف الكروت المنتهية</h2>
+    <p class="hint">بيحذف الكروت من الراوتر عشان ميتقلش. سجل المبيعات والتقرير بيفضلوا محفوظين.</p>
+    <label>أي كروت تُحذف؟</label><select id="cl_mode"><option value="sold">المنتهية والمباعة</option><option value="ended">كل المنتهية (مباعة أو لا)</option></select>
+    <p class="hint" id="cl_count"></p>
+    <button class="btn bad" style="width:100%;margin-top:12px" data-act="clean_ok">حذف الآن</button>`);
+  $("#cl_mode").onchange = clCount; clCount();
+};
+A.clean_ok = () => guard(async () => {
+  const l = cleanList($("#cl_mode").value); if (!l.length) throw new Error("لا توجد كروت منتهية للحذف.");
+  if (!await ask("حذف " + l.length + " كرت منتهي؟", "حذف")) return;
+  const n = await removeUsers(l.map(c => c.name)); closeSheet(); render(); toast("تم حذف " + n + " كرت");
+});
+let purging = false;
+async function purgeFinished() {
+  if (purging || !online) return 0; purging = true;
+  try {
+    const have = new Set(R.users.map(u => u.name)); let n = 0;
+    Object.keys(local).forEach(k => { if ((local[k].started || local[k].sold) && !have.has(k)) { delete local[k]; n++; } });
+    const fin = cardsModel().filter(c => !c.missing && isEnded(c)).map(c => c.name);
+    if (fin.length) n += await removeUsers(fin); else if (n) saveLocal();
+    return n;
+  } catch (e) { return 0; } finally { purging = false; }
+}
+async function maybeAutoClean() {
+  if (!cfg.autoclean) return;
+  try { const l = cleanList("sold"); if (l.length) { const n = await removeUsers(l.map(c => c.name)); toast("تنظيف تلقائي: حُذف " + n + " كرت منتهٍ ومباع"); } } catch (e) {}
+}
+
+/* ---------------- تقرير المبيعات ---------------- */
+ui.rp = "today";
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+function repFrom(k) {
+  const d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  if (k === "today") return t; if (k === "week") return t - 6 * 864e5;
+  if (k === "month") return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); return 0;
+}
+const REP_LABEL = { today: "النهارده", week: "آخر 7 أيام", month: "الشهر الحالي", all: "الكل" };
+function repData() {
+  const from = repFrom(ui.rp);
+  const arr = Object.entries(sales).map(([n, x]) => ({ n, ...x })).filter(x => x.at >= from).sort((a, b) => b.at - a.at);
+  const by = {}, days = {};
+  arr.forEach(x => {
+    const b = by[x.profile] = by[x.profile] || { c: 0, s: 0 }; b.c++; b.s += x.price || 0;
+    const k = dayKey(x.at), d = days[k] = days[k] || { c: 0, s: 0 }; d.c++; d.s += x.price || 0;
+  });
+  return { arr, by, days, total: arr.reduce((s, x) => s + (x.price || 0), 0), noPrice: arr.filter(x => !x.price).length };
+}
+function viewRep() {
+  const r = repData();
+  const byRows = Object.entries(r.by).sort((a, b) => b[1].s - a[1].s).map(([k, v]) => `<div class="kv"><span>${esc(k)} × ${v.c}</span><span>${fmtMoney(v.s)}</span></div>`).join("");
+  const dayRows = Object.entries(r.days).sort((a, b) => b[0].localeCompare(a[0])).map(([k, v]) => `<div class="kv"><span>${k} (${v.c} كرت)</span><span>${fmtMoney(v.s)}</span></div>`).join("");
+  $("#main").innerHTML = `
+    <div class="chips">${Object.keys(REP_LABEL).map(k => `<button class="chip ${ui.rp === k ? "on" : ""}" data-act="reprange" data-r="${k}">${REP_LABEL[k]}</button>`).join("")}</div>
+    <div class="panel"><h3>${REP_LABEL[ui.rp]}</h3>
+      <div class="tot">${fmtMoney(r.total)}</div><div class="stat"><span><b>${r.arr.length}</b> كرت اتباع</span></div>
+      ${r.noPrice ? `<p class="hint">${r.noPrice} كرت بدون سعر. حدّد سعر الباقة من تبويب «الباقات» عشان يتحسب.</p>` : ""}</div>
+    ${r.arr.length ? `<div class="panel"><h3>حسب الباقة</h3>${byRows}</div>
+      ${ui.rp !== "today" ? `<div class="panel"><h3>حسب اليوم</h3>${dayRows}</div>` : ""}
+      <div class="panel"><h3>المبيعات (اضغط على عملية لتعديل سعرها أو إلغائها)</h3>${r.arr.slice(0, 50).map(x => `<div class="kv tap" data-act="saleedit" data-n="${esc(x.n)}"><span>${esc(x.n)} • ${esc(x.profile)}${x.custom ? " • سعر خاص" : ""}<br><small>${esc(new Date(x.at).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" }))}</small></span><span>${fmtMoney(x.price)}</span></div>`).join("")}${r.arr.length > 50 ? `<p class="hint">أحدث 50 عملية من ${r.arr.length}. غيّر الفترة لعرض غيرها.</p>` : ""}</div>
+      <div class="row wrap"><button class="btn grow" data-act="repshare">مشاركة التقرير</button><button class="btn ghost grow" data-act="represet">مسح سجل المبيعات</button></div>`
+      : `<div class="empty">لا توجد مبيعات في هذه الفترة.<br>اضغط «تم البيع» على الكرت لتسجيل البيع.</div>`}
+    <footer class="credit">${CREDIT}</footer>`;
+}
+A.reprange = d => { ui.rp = d.r; viewRep(); };
+A.repshare = () => guard(async () => {
+  const r = repData();
+  const txt = `تقرير مبيعات ${cfg.cafe} — ${REP_LABEL[ui.rp]}\nعدد الكروت: ${r.arr.length}\nالإجمالي: ${fmtMoney(r.total)}\n` +
+    Object.entries(r.by).map(([k, v]) => `• ${k} × ${v.c} = ${fmtMoney(v.s)}`).join("\n") + "\n" + CREDIT;
+  const P = PL();
+  if (P.Share) await P.Share.share({ text: txt, dialogTitle: "مشاركة التقرير" });
+  else { try { await navigator.clipboard.writeText(txt); toast("تم نسخ التقرير"); } catch (e) { toast(txt); } }
+});
+A.represet = () => guard(async () => {
+  if (!await ask("مسح كل سجل المبيعات نهائياً؟", "مسح")) return;
+  sales = {}; saveSales(); viewRep(); toast("تم مسح السجل");
+});
+function ensureSales() {
+  Object.keys(local).forEach(n => {
+    const l = local[n]; if (l.sold && !sales[n]) sales[n] = { profile: l.profile || "-", price: prices[l.profile] || 0, at: l.soldAt || l.created || Date.now() };
+  });
+  saveSales();
+}
+
+/* ---------------- الطباعة والتصدير ---------------- */
+const PW = 1240, PH = 1754, COLS = 2, ROWS = 5;
+function priceOf(c, o) { if (o.price) return o.price; const p = prices[c.profile]; return p > 0 ? p + " " + cfg.cur : ""; }
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function fitFont(ctx, text, maxW, size, weight, fam) { let z = size; for (; z > 16; z -= 2) { ctx.font = weight + " " + z + "px " + fam; if (ctx.measureText(text).width <= maxW) break; } ctx.font = weight + " " + z + "px " + fam; }
+function drawWifi(ctx, cx, cy, r, col) {
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = r * 0.17; ctx.lineCap = "round";
+  for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, r * k / 3, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.1, 0, 7); ctx.fill(); ctx.restore();
+}
+/* ---------- QR للدخول السريع: بيفتح صفحة دخول الهوتسبوت بالكود وكلمة المرور ---------- */
+function qrUrl(c) {
+  let b = (cfg.qrbase || "").trim(); if (!b) return "";
+  if (!/^https?:\/\//i.test(b)) b = "http://" + b;
+  if (!/\/login(\?|$)/i.test(b)) b = b.replace(/\/+$/, "") + "/login";
+  return b + (b.includes("?") ? "&" : "?") + "username=" + encodeURIComponent(c.name) + "&password=" + encodeURIComponent(c.pass || c.name);
+}
+function drawQR(ctx, x, y, size, text) {
+  const q = qrcode(0, "M"); q.addData(text, "Byte"); q.make();
+  const n = q.getModuleCount(), cell = Math.max(1, Math.floor(size / (n + 4))), off = Math.floor((size - cell * n) / 2);   // خانات بحجم بكسل صحيح = مسح أوضح
+  ctx.save(); ctx.fillStyle = "#fff"; ctx.fillRect(x, y, size, size);
+  ctx.strokeStyle = "#cfe0dc"; ctx.lineWidth = 2; ctx.strokeRect(x, y, size, size);
+  ctx.fillStyle = "#000";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) ctx.fillRect(x + off + k * cell, y + off + r * cell, cell, cell);
+  ctx.restore();
+}
+function wifiPayload() {   // الشبكة مفتوحة (بدون كلمة سر)
+  if (!cfg.ssid) return "";
+  return "WIFI:T:nopass;S:" + String(cfg.ssid).replace(/([\\;,:"])/g, "\\$1") + ";;";
+}
+function qrPng(text, px) { const cv = document.createElement("canvas"); cv.width = cv.height = px; drawQR(cv.getContext("2d"), 0, 0, px, text); return dataUrlBytes(cv.toDataURL("image/png")); }
+function drawCard(ctx, x, y, w, h, c, o) {
+  const MONO = "ui-monospace,Menlo,Consolas,monospace", AR = "'Noto Naskh Arabic',sans-serif";
+  const INK = "#10303a", GOLD = "#e0a526", m = 7, L = m + 20, Rr = w - m - 20, cw = w - 2 * m;
+  ctx.save(); ctx.translate(x, y);
+  ctx.setLineDash([10, 8]); ctx.strokeStyle = "#b5c0c2"; ctx.lineWidth = 2; ctx.strokeRect(1, 1, w - 2, h - 2); ctx.setLineDash([]);   // خط القص
+  ctx.save(); rr(ctx, m, m, cw, h - 2 * m, 20); ctx.clip();
+  ctx.fillStyle = "#fff"; ctx.fillRect(m, m, cw, h - 2 * m);
+  const g = ctx.createLinearGradient(w - m, 0, m, 0); g.addColorStop(0, INK); g.addColorStop(1, "#1f6a7a");
+  ctx.fillStyle = g; ctx.fillRect(m, m, cw, 64);
+  ctx.fillStyle = GOLD; ctx.fillRect(m, m + 64, cw, 5);
+  ctx.textBaseline = "middle";
+  // اسم الكافيه + الواي فاي
+  ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillStyle = "#fff";
+  fitFont(ctx, o.cafe, cw * (cfg.ssid ? 0.55 : 0.85), 34, "bold", AR); ctx.fillText(o.cafe, Rr, m + 34);
+  if (cfg.ssid) {
+    drawWifi(ctx, L + 14, m + 46, 18, GOLD);
+    ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.fillStyle = "#d8e8eb";
+    fitFont(ctx, cfg.ssid, cw * 0.3, 24, "600", "sans-serif"); ctx.fillText(cfg.ssid, L + 40, m + 34);
+  }
+  // الكود وكلمة المرور
+  const qm = +o.qr || 0, qu = qm ? qrUrl(c) : "", wq = qm === 2 && qu ? wifiPayload() : "", QS = wq ? 118 : 176, left = qu ? L + (wq ? QS * 2 + 8 : QS) + 14 : L, mid = (left + Rr) / 2;
+  const same = !c.pass || c.pass === c.name, by = 94, bh = 90;
+  const box = (bx, bw, label, val, col) => {
+    rr(ctx, bx, by, bw, bh, 14); ctx.fillStyle = "#f2f8f7"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#cfe0dc"; ctx.stroke();
+    ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = "#6a7b7f"; ctx.font = "600 18px " + AR; ctx.fillText(label, bx + bw / 2, by + 16);
+    ctx.direction = "ltr"; ctx.fillStyle = col; fitFont(ctx, val, bw - 24, 50, "bold", MONO); ctx.fillText(val, bx + bw / 2, by + 59);
+  };
+  const full = Rr - left;
+  if (same) box(left, full, "الكود", c.name, INK);
+  else { const bw = (full - 14) / 2; box(left + bw + 14, bw, "اسم المستخدم", c.name, INK); box(left, bw, "كلمة المرور", c.pass, "#35484d"); }
+  // الباقة والسعر
+  const pt = priceOf(c, o), lab = o.label || c.profile, ry = 201;
+  ctx.direction = "rtl";
+  if (pt) {
+    const t = "السعر: " + pt; ctx.font = "bold 26px " + AR; const tw = ctx.measureText(t).width + 30;
+    if (wq) {   // عمود ضيق: الباقة في سطر والسعر تحتها
+      ctx.textAlign = "center"; ctx.fillStyle = "#142126"; fitFont(ctx, lab, full, 26, "bold", AR); ctx.fillText(lab, mid, ry + 8);
+      ctx.font = "bold 24px " + AR; const tw2 = ctx.measureText(t).width + 28;
+      rr(ctx, mid - tw2 / 2, ry + 26, tw2, 30, 15); ctx.fillStyle = GOLD; ctx.fill();
+      ctx.fillStyle = INK; ctx.fillText(t, mid, ry + 41);
+    } else {
+    ctx.textAlign = "right"; ctx.fillStyle = "#142126"; fitFont(ctx, lab, qu ? Math.max(60, full - tw - 14) : full * 0.5, 28, "bold", AR); ctx.fillText(lab, Rr, ry + 14);
+    ctx.font = "bold 26px " + AR;
+    rr(ctx, left, ry - 2, tw, 32, 16); ctx.fillStyle = GOLD; ctx.fill();
+    ctx.textAlign = "center"; ctx.fillStyle = INK; ctx.fillText(t, left + tw / 2, ry + 15);
+    }
+  } else { ctx.textAlign = "center"; ctx.fillStyle = "#142126"; fitFont(ctx, lab, full, 28, "bold", AR); ctx.fillText(lab, mid, ry + 14); }
+  // الهاتف والملاحظة
+  ctx.textAlign = "center";
+  if (o.phone) { ctx.fillStyle = "#35484d"; ctx.font = "600 24px " + AR; ctx.fillText("هاتف: " + o.phone, mid, wq && pt ? 272 : 254); }
+  if (o.note) { ctx.fillStyle = "#5d6e72"; fitFont(ctx, o.note, full, 20, "normal", AR); ctx.fillText(o.note, mid, wq && pt ? 292 : 279); }
+  if (wq) {
+    ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = "#35484d"; ctx.font = "700 18px " + AR;
+    drawQR(ctx, L + QS + 8, 92, QS, wq); ctx.fillText("١) الواي فاي", L + QS + 8 + QS / 2, 92 + QS + 16);
+    drawQR(ctx, L, 92, QS, qu); ctx.fillText("٢) الدخول", L + QS / 2, 92 + QS + 16);
+    ctx.font = "600 15px " + AR; ctx.fillStyle = "#5d6e72"; ctx.fillText("امسح بالترتيب بكاميرا الموبايل", L + QS + 4, 92 + QS + 42);
+  } else if (qu) {
+    drawQR(ctx, L, 84, QS, qu);
+    ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = "#35484d"; ctx.font = "600 17px " + AR; ctx.fillText("امسح للدخول السريع", L + QS / 2, 84 + QS + 14);
+  }
+  ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.fillStyle = "#9aa8ab"; ctx.font = "14px sans-serif"; ctx.fillText(CREDIT, L - 6, h - m - 9);
+  ctx.restore(); ctx.restore();
+}
+function renderPages(cards, o) {
+  const per = COLS * ROWS, m = 50, gx = 30, gy = 22;
+  const cw = (PW - 2 * m - gx) / COLS, ch = (PH - 2 * m - gy * (ROWS - 1)) / ROWS;
+  const pages = [];
+  for (let i = 0; i < cards.length; i += per) {
+    const cv = document.createElement("canvas"); cv.width = PW; cv.height = PH;
+    const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, PW, PH);
+    cards.slice(i, i + per).forEach((c, k) => {
+      const col = k % COLS, row = Math.floor(k / COLS);
+      drawCard(ctx, PW - m - cw - col * (cw + gx), m + row * (ch + gy), cw, ch, c, o);
+    });
+    pages.push(cv);
+  }
+  return pages;
+}
+function dataUrlBytes(u) { const b = atob(u.split(",")[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function buildPDF(jpegs, w, h) {
+  const enc = new TextEncoder(), parts = []; let off = 0; const offs = [];
+  const push = d => { const b = typeof d === "string" ? enc.encode(d) : d; parts.push(b); off += b.length; };
+  const obj = (n, fn) => { offs[n] = off; push(n + " 0 obj\n"); fn(); push("\nendobj\n"); };
+  const n = jpegs.length; push("%PDF-1.4\n");
+  obj(1, () => push("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2, () => push(`<< /Type /Pages /Count ${n} /Kids [${jpegs.map((_, i) => (3 + i * 3) + " 0 R").join(" ")}] >>`));
+  jpegs.forEach((j, i) => {
+    const pg = 3 + i * 3, ct = pg + 1, im = pg + 2, cs = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    obj(pg, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(ct, () => push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+    obj(im, () => { push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`); push(j); push("\nendstream"); });
+  });
+  const xr = off, total = 3 + n * 3;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for (let i = 1; i < total; i++) push(String(offs[i]).padStart(10, "0") + " 00000 n \n");
+  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts, { type: "application/pdf" });
+}
+/* ملف Word (docx) بدون مكتبات */
+const CRCT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = -1; for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 255] ^ (c >>> 8); return (~c) >>> 0; }
+function zipStore(files, mime) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  const u16 = n => [n & 255, (n >> 8) & 255], u32 = n => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255];
+  files.forEach(f => {
+    const nm = enc.encode(f.name), data = f.data || enc.encode(f.text), crc = crc32(data), sz = data.length;
+    const lh = new Uint8Array([0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    parts.push(lh, nm, data); cd.push({ nm, crc, sz, off }); off += lh.length + nm.length + sz;
+  });
+  let cds = 0; const cdp = [];
+  cd.forEach(e => {
+    const h = new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(e.crc), ...u32(e.sz), ...u32(e.sz), ...u16(e.nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(e.off)]);
+    cdp.push(h, e.nm); cds += h.length + e.nm.length;
+  });
+  const end = new Uint8Array([0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(cd.length), ...u16(cd.length), ...u32(cds), ...u32(off), ...u16(0)]);
+  return new Blob([...parts, ...cdp, end], { type: mime });
+}
+function wP(text, o = {}) {
+  const sz = o.sz || 24;
+  return `<w:p><w:pPr><w:bidi/><w:jc w:val="center"/><w:spacing w:before="30" w:after="30"/></w:pPr><w:r><w:rPr>${o.b ? "<w:b/><w:bCs/>" : ""}<w:color w:val="${o.color || "142126"}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${o.ltr ? "" : "<w:rtl/>"}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r></w:p>`;
+}
+function buildDocx(cards, o) {
+  const media = []; const E = +o.qr === 2 && wifiPayload() ? 720000 : 792000;   // QR 2 / 2.2 سم
+  const imgRun = bytes => {
+    const i = media.length + 1; media.push({ name: "word/media/qr" + i + ".png", data: bytes });
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="${i}" name="QR ${i}"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${i}" name="qr${i}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdQ${i}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  };
+  const dual = +o.qr === 2 && !!wifiPayload(), QW = dual ? 2500 : 1600, TW = 5100 - QW;
+  const qrPara = c => {
+    const runs = (dual ? imgRun(qrPng(wifiPayload(), 300)) + imgRun(qrPng(qrUrl(c), 300)) : imgRun(qrPng(qrUrl(c), 300)));
+    return `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr>${runs}</w:p>` + wP(dual ? "١) الواي فاي   ٢) الدخول" : "امسح للدخول", { sz: 16, color: "5D6E72" });
+  };
+  const cell = c => {
+    if (!c) return `<w:tc><w:tcPr><w:tcW w:w="5250" w:type="dxa"/></w:tcPr><w:p/></w:tc>`;
+    const same = !c.pass || c.pass === c.name, withQr = !!(+o.qr && qrUrl(c));
+    const pt = priceOf(c, o), lab = (o.label || c.profile) + (pt ? "  -  السعر: " + pt : "");
+    const body = wP(o.cafe, { b: 1, sz: 30, color: "10303A" }) +
+      wP(c.name, { b: 1, sz: 52, ltr: 1, color: "10303A" }) +
+      (same ? "" : wP("PW: " + c.pass, { sz: 30, ltr: 1, color: "5D6E72" })) +
+      wP(lab, { b: 1, sz: 26 }) +
+      (o.phone ? wP("هاتف: " + o.phone, { sz: 24 }) : "") + (o.note ? wP(o.note, { sz: 22, color: "5D6E72" }) : "") +
+      (cfg.ssid ? wP("WiFi: " + cfg.ssid, { sz: 22, ltr: 1, color: "5D6E72" }) : "") +
+      wP(CREDIT, { sz: 16, color: "8A999C" });
+    const tcPr = `<w:tcPr><w:tcW w:w="5250" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F2F8F7"/><w:vAlign w:val="center"/></w:tcPr>`;
+    if (!withQr) return `<w:tc>${tcPr}${body}</w:tc>`;
+    const nb = ["top", "left", "bottom", "right", "insideH", "insideV"].map(k => `<w:${k} w:val="nil"/>`).join("");
+    return `<w:tc>${tcPr}<w:tbl><w:tblPr><w:tblW w:w="5100" w:type="dxa"/><w:bidiVisual/><w:tblBorders>${nb}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/><w:gridCol w:w="${QW}"/></w:tblGrid>` +
+      `<w:tr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${body}</w:tc><w:tc><w:tcPr><w:tcW w:w="${QW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${qrPara(c)}</w:tc></w:tr></w:tbl>` +
+      `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc>`;
+  };
+  let rows = "";
+  for (let i = 0; i < cards.length; i += 2) rows += `<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="2700"/></w:trPr>${cell(cards[i])}${cell(cards[i + 1])}</w:tr>`;
+  const b = k => `<w:${k} w:val="dashed" w:sz="6" w:space="0" w:color="8A999C"/>`;
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>` +
+    `<w:tbl><w:tblPr><w:tblW w:w="10500" w:type="dxa"/><w:bidiVisual/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(b).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5250"/><w:gridCol w:w="5250"/></w:tblGrid>${rows}</w:tbl>` +
+    `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="700" w:bottom="700" w:left="700" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const rels = media.length ? [{ name: "word/_rels/document.xml.rels", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${media.map((m, i) => `<Relationship Id="rIdQ${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/qr${i + 1}.png"/>`).join("")}</Relationships>` }, ...media] : [];
+  return zipStore([
+    { name: "[Content_Types].xml", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>` },
+    { name: "_rels/.rels", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>` },
+    { name: "word/document.xml", text: doc }, ...rels
+  ], "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+}
+function blobB64(blob) { return new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.readAsDataURL(blob); }); }
+const PL = () => (window.Capacitor && window.Capacitor.Plugins) || {};
+async function writeCache(name, blob) {
+  const r = await PL().Filesystem.writeFile({ path: name, data: await blobB64(blob), directory: "CACHE" });
+  return r.uri;
+}
+async function shareFile(name, blob) {
+  const P = PL();
+  if (P.Filesystem && P.Share) { const uri = await writeCache(name, blob); await P.Share.share({ title: name, url: uri, dialogTitle: "مشاركة" }); }
+  else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+}
+
+/* نافذة الطباعة: اختيار الباقة وبيانات الكرت ثم طريقة الإخراج */
+ui.pr = { prof: "", scope: "unsold" };
+A.printdlg = () => {
+  const hasSel = ui.sel.size > 0;
+  ui.pr.scope = hasSel ? "sel" : (ui.pr.scope === "sel" ? "unsold" : ui.pr.scope);
+  const profs = R.profiles.map(p => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");
+  sheet(`<h2>طباعة الكروت</h2>
+    <label>الباقة المطلوب الطباعة عليها</label><select id="pr_prof"><option value="">كل الباقات</option>${profs}</select>
+    <label>أي كروت؟</label><select id="pr_scope">${hasSel ? `<option value="sel">المحددة (${ui.sel.size})</option>` : ""}
+      <option value="unsold">غير المباعة</option><option value="unprinted">غير المطبوعة</option><option value="all">الكل</option></select>
+    <label>عدد الكروت المطلوب طباعتها</label><input id="pr_n" type="number" min="1" inputmode="numeric" placeholder="اتركه فارغاً لطباعة الكل">
+    <div class="panel" style="margin-top:12px"><h3>بيانات تظهر على الكرت</h3>
+      <label>اسم الكافيه</label><input id="pr_cafe" value="${esc(cfg.cafe)}">
+      <label>رقم الهاتف</label><input id="pr_phone" value="${esc(cfg.phone)}" inputmode="tel" dir="ltr">
+      <label>تفاصيل / ملاحظات</label><input id="pr_note" value="${esc(cfg.note)}" placeholder="مثال: الكرت لجهاز واحد فقط">
+      <label>الباقة كما تظهر على الكرت (اختياري)</label><input id="pr_label" placeholder="مثال: ساعتين إنترنت">
+      <label>السعر (اختياري)</label><input id="pr_price" placeholder="تلقائي من سعر الباقة">
+      <label>باركود QR للدخول السريع</label><select id="pr_qr"><option value="0">بدون</option><option value="1">QR للدخول فقط</option><option value="2">QR واي فاي (مفتوحة) + QR دخول</option></select>
+      <p class="hint">QR واحد مش ممكن يوصّل بالواي فاي ويسجّل الدخول مع بعض، فالخيار التاني بيطبع اتنين (الشبكة مفتوحة): الزبون يمسح الأول فيتوصل بالشبكة، وبعدين التاني فيفتح صفحة الدخول ويسجّل الكرت لوحده. لازم اسم الشبكة يكون مكتوب في الإعدادات.</p></div>
+    <p class="hint" id="pr_count"></p>
+    <label>معاينة الكرت</label><img id="pr_prev" alt="" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#fff">
+    <label style="margin-top:10px">نوع الملف</label><select id="pr_fmt"><option value="pdf">PDF (الأفضل للطباعة)</option><option value="docx">Word</option><option value="png">صور PNG</option></select>
+    <div class="row wrap" style="margin-top:10px">
+      <button class="btn acc grow" data-act="pr_share">إرسال (واتساب / أي تطبيق)</button>
+      <button class="btn grow" data-act="pr_save">حفظ على الجهاز</button>
+      <button class="btn ghost grow" data-act="pr_print">طباعة مباشرة</button></div>
+    <button class="btn bad sm" style="margin-top:12px" data-act="pr_del">حذف هذه الكروت</button>`);
+  $("#pr_scope").value = ui.pr.scope; $("#pr_prof").value = ui.pr.prof; $("#pr_qr").value = cfg.qrbase ? String(cfg.qrmode ?? 1) : "0"; $("#pr_qr").onchange = () => { cfg.qrmode = +$("#pr_qr").value; saveCfg(); prPreview(); };
+  ["pr_prof", "pr_scope"].forEach(id => $("#" + id).onchange = prCount); $("#pr_n").oninput = prCount;
+  ["pr_cafe", "pr_phone", "pr_note", "pr_label", "pr_price"].forEach(id => $("#" + id).oninput = prPreview);
+  prCount();
+};
+function prRead() {
+  const v = id => ($("#" + id).value || "").trim();
+  const o = { prof: v("pr_prof"), scope: v("pr_scope"), cafe: v("pr_cafe") || "الكافيه", phone: v("pr_phone"), note: v("pr_note"), label: v("pr_label"), price: v("pr_price"), qr: +v("pr_qr") || 0, n: Math.max(0, parseInt(v("pr_n")) || 0) };
+  ui.pr.prof = o.prof; ui.pr.scope = o.scope;
+  return o;
+}
+function prAvail(o) {
+  return cardsModel().filter(c => {
+    if (o.prof && c.profile !== o.prof) return false;
+    if (o.scope === "sel") return ui.sel.has(c.name);
+    if (o.scope === "unsold") return !c.sold;
+    if (o.scope === "unprinted") return !c.printed;
+    return true;
+  }).reverse();
+}
+function prCards(o) { const a = prAvail(o); return o.n ? a.slice(0, o.n) : a; }
+function prCount() {
+  const o = prRead(); const av = prAvail(o).length, n = o.n ? Math.min(o.n, av) : av;
+  prPreview();
+  $("#pr_count").textContent = av ? `المتاح ${av} كرت • سيتم تجهيز ${n} كرت (${Math.ceil(n / 10)} صفحة)` : "لا توجد كروت مطابقة.";
+}
+function prPreview() {
+  const e = $("#pr_prev"); if (!e) return;
+  try {
+    const o = prRead(), c = prAvail(o)[0] || { name: "A1b2C3", pass: "A1b2C3", profile: "cafe-1h" };
+    const cv = document.createElement("canvas"); cv.width = 555; cv.height = 313;
+    const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 555, 313);
+    drawCard(ctx, 0, 0, 555, 313, c, o); e.src = cv.toDataURL("image/png");
+  } catch (x) {}
+}
+function prPrepare() {
+  const o = prRead(); const cards = prCards(o);
+  if (!cards.length) throw new Error("لا توجد كروت مطابقة للاختيار.");
+  if (o.qr && !cfg.qrbase) throw new Error("حدّد رابط صفحة الدخول للـ QR من الإعدادات الأول (زر «تجهيز الدخول بالـ QR»).");
+  if (o.qr === 2 && !cfg.ssid) throw new Error("اكتب اسم شبكة الواي فاي في الإعدادات الأول عشان يتطبع QR الواي فاي.");
+  cfg.cafe = o.cafe; cfg.phone = o.phone; cfg.note = o.note; saveCfg();
+  return { o, cards };
+}
+function markPrinted(cards) { cards.forEach(c => { const l = local[c.name] = local[c.name] || {}; l.printed = true; }); saveLocal(); }
+const pdfOf = (cards, o) => buildPDF(renderPages(cards, o).map(cv => dataUrlBytes(cv.toDataURL("image/jpeg", 0.92))), PW, PH);
+const stamp = () => new Date().toISOString().slice(0, 10);
+const dl = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
+async function buildOut(fmt, o, cards) {
+  const t = stamp();
+  if (fmt === "pdf") return [{ name: "cards-" + t + ".pdf", blob: pdfOf(cards, o), mime: "application/pdf" }];
+  if (fmt === "docx") return [{ name: "cards-" + t + ".docx", blob: buildDocx(cards, o), mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }];
+  const pages = renderPages(cards, o), out = [];
+  for (let k = 0; k < pages.length; k++) out.push({ name: `cards-${t}-${k + 1}.png`, blob: await new Promise(r => pages[k].toBlob(r, "image/png")), mime: "image/png" });
+  return out;
+}
+async function prExport(mode) {
+  const { o, cards } = prPrepare(), fmt = $("#pr_fmt").value; toast("جارٍ تجهيز الملف...");
+  const files = await buildOut(fmt, o, cards), P = PL(), native = P.Filesystem && (mode === "share" ? P.Share : P.SaveFile);
+  if (!native) { files.forEach(f => dl(f.blob, f.name)); markPrinted(cards); return; }
+  const arr = [];
+  for (const f of files) { const uri = await writeCache(f.name, f.blob); arr.push({ uri, path: decodeURIComponent(uri.replace("file://", "")), name: f.name, mime: f.mime }); }
+  if (mode === "share") {
+    await P.Share.share(arr.length === 1 ? { title: arr[0].name, url: arr[0].uri, dialogTitle: "إرسال الكروت" } : { files: arr.map(a => a.uri), dialogTitle: "إرسال الكروت (اختر واتساب)" });
+  } else {
+    try { await P.SaveFile.save({ files: arr.map(a => ({ path: a.path, name: a.name, mime: a.mime })) }); }
+    catch (e) { if (/cancel/i.test(String(e && e.message || e))) return; throw e; }
+    toast(arr.length > 1 ? "تم حفظ " + arr.length + " صور في المجلد اللي اخترته" : "تم حفظ الملف");
+  }
+  markPrinted(cards);
+}
+A.pr_share = () => guard(() => prExport("share"));
+A.pr_save = () => guard(() => prExport("save"));
+A.pr_print = () => guard(async () => {
+  const { o, cards } = prPrepare(); toast("جارٍ تجهيز الطباعة...");
+  const blob = pdfOf(cards, o), P = PL();
+  if (P.NativePrint && P.Filesystem) {
+    const uri = await writeCache("cards-print.pdf", blob);
+    await P.NativePrint.printPdf({ path: decodeURIComponent(uri.replace("file://", "")) });
+  } else await shareFile("cards-" + stamp() + ".pdf", blob);
+  markPrinted(cards);
+});
+A.pr_del = () => guard(async () => {
+  const o = prRead(); const cards = prCards(o); if (!cards.length) throw new Error("لا توجد كروت مطابقة.");
+  if (!await ask("حذف " + cards.length + " كرت نهائياً؟", "حذف")) return;
+  const n = await removeUsers(cards.map(c => c.name)); ui.sel.clear(); ui.selMode = false; closeSheet(); render(); toast("تم حذف " + n + " كرت");
+});
+
+/* ---------------- تشغيل ---------------- */
+ensureSales();
+render();
+setInterval(async () => {
+  if (!cfg.pass || cfg.out || document.hidden || ui.busy || purging) return;
+  const ov = $("#ov"); if (ov && ov.innerHTML.trim()) return;
+  try { await load(); await purgeFinished(); if (!ui.selMode && (tab === "cards" || tab === "live" || tab === "home")) render(); } catch (e) { linkOk = false; if (tab === "home") render(); }
+}, 60000);
+if (cfg.pass && !cfg.out) load().then(async () => { if (cfg.capfixed !== 6) { try { await ensureCutoff(); } catch (e) {} } await maybeAutoClean(); await purgeFinished(); render(); const ls = lowStock(); if (ls.length) toast("تنبيه: " + ls.map(x => x.p + " (باقي " + x.n + ")").join("، ") + " قاربت تخلص"); }).catch(e => { ready = true; linkOk = false; toast(e.message, 1); render(); });
+</script>
+</body>
+</html>
